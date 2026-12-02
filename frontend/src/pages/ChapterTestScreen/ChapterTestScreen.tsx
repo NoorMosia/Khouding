@@ -1,11 +1,10 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import type * as MonacoType from 'monaco-editor'
 import OutputPane from '../../components/OutputPane/OutputPane'
 import StdinFields, { stdinToValues, valuesToStdin } from '../../components/StdinFields/StdinFields'
 import { useSubmission } from '../../hooks/useSubmission'
 import { useTheme } from '../../context/ThemeContext'
-import { useAuth } from '../../context/AuthContext'
 import { chapterTestsApi, NotFoundError } from '../../api/client'
 import type { ChapterTestData, CompleteResult } from '../../api/client'
 import type { ApiProblem } from '../../api/types'
@@ -18,8 +17,6 @@ type ChipState = 'unsolved' | 'attempted' | 'solved' | 'current'
 export default function ChapterTestScreen() {
   const { courseId, testId } = useParams<{ courseId: string; testId: string }>()
   const { theme }  = useTheme()
-  const { user }   = useAuth()
-  const navigate   = useNavigate()
 
   const [testData, setTestData]       = useState<ChapterTestData | null>(null)
   const [loading, setLoading]         = useState(true)
@@ -315,7 +312,7 @@ export default function ChapterTestScreen() {
                   tabCompletion: 'off',
                   wordBasedSuggestions: 'off',
                   parameterHints: { enabled: false },
-                  hover: { enabled: false },
+                  hover: { enabled: 'off' as const },
                   occurrencesHighlight: 'off',
                   selectionHighlight: false,
                   codeLens: false,

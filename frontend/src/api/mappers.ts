@@ -109,7 +109,7 @@ export function apiSectionToData(
     })),
   }
 
-  const problems: SectionProblem[] = section.problems.map((p, i) => {
+  const problems: SectionProblem[] = section.problems.map((p) => {
     const pSlug = slugOf(p.id)
     return {
       id:         pSlug,

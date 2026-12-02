@@ -168,7 +168,7 @@ export default function Landing() {
 
 // ── Course cover card ─────────────────────────────────────────────────────
 
-function CourseCover({ id, title, lang, color, muted = false }: {
+function CourseCover({ id, title, muted = false }: {
   id: string
   title: string
   lang: string

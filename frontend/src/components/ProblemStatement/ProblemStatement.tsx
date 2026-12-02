@@ -5,8 +5,9 @@ import s from './ProblemStatement.module.css'
 
 const ReactMarkdown = lazy(() => import('react-markdown'))
 
-const remarkPlugins = [remarkGfm] as const
-const rehypePlugins = [rehypeHighlight] as const
+import type { PluggableList } from 'unified'
+const remarkPlugins: PluggableList = [remarkGfm]
+const rehypePlugins: PluggableList = [rehypeHighlight]
 
 interface ProblemStatementProps {
   markdown: string

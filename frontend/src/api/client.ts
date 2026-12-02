@@ -144,8 +144,6 @@ export const submissions = {
 
 // ── Chapter test API ──────────────────────────────────────────────────────
 
-import type { ApiProblem } from './types'
-
 export interface ChapterTestData {
   testId:              string
   title:               string

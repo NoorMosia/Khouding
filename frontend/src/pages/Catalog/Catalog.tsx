@@ -122,8 +122,6 @@ export default function Catalog() {
 function CourseCard({ course, pct }: { course: ApiCourseSummary; pct: number }) {
   const meta      = COURSE_META[course.id]
   const available = course.status === 'published'
-  const color     = meta?.color ?? '#6c47d9'
-  const lang      = meta?.lang ?? course.id
   const domain    = meta?.domain ?? ''
   const level     = meta?.level ?? ''
   const desc      = meta?.description ?? ''

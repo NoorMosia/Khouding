@@ -1,9 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import mapData from '../../data/austriaMap.json'
 import type { ChapterNav } from '../../types/course'
 import { chapterTestsApi } from '../../api/client'
 import { useAuth } from '../../context/AuthContext'
+import CertMilestone from '../CertMilestone/CertMilestone'
+import { downloadElementAsImage } from '../../utils/downloadImage'
 import s from './CourseMap.module.css'
 
 // Province name → chapter number
@@ -28,10 +31,12 @@ interface CourseMapProps {
   onChapterUnlocked?: (chapterNum: number) => void
 }
 
-export default function CourseMap({ chapters, courseId, onChapterUnlocked }: CourseMapProps) {
+export default function CourseMap({ chapters, courseId }: CourseMapProps) {
   const { user } = useAuth()
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
+  const certRef = useRef<HTMLDivElement>(null)
+  const [downloading, setDownloading] = useState(false)
 
   // Track which chapters have passed their test (server-side)
   const [passedTests, setPassedTests] = useState<Set<number>>(new Set())
@@ -89,8 +94,28 @@ export default function CourseMap({ chapters, courseId, onChapterUnlocked }: Cou
   }
 
   const selectedState = selectedChapter
-    ? provinceState(selectedChapter.province)
+    ? provinceState(selectedChapter.province ?? '')
     : null
+
+  // Build the set of lit province names for the cert
+  const litProvinces = new Set(
+    chapters
+      .filter(ch => passedTests.has(parseInt(ch.number)))
+      .map(ch => ch.province)
+  )
+
+  async function handleDownloadMilestone() {
+    if (!certRef.current || !selectedChapter || !user) return
+    setDownloading(true)
+    try {
+      await downloadElementAsImage(
+        certRef.current,
+        `khouding-milestone-${selectedChapter.city.toLowerCase().replace(/\s+/g, '-')}.png`
+      )
+    } finally {
+      setDownloading(false)
+    }
+  }
 
   return (
     <div className={s.wrap}>
@@ -171,6 +196,15 @@ export default function CourseMap({ chapters, courseId, onChapterUnlocked }: Cou
                 <div className={s.panelProvince}>{selectedChapter.province}</div>
                 <p className={s.panelFact}>{selectedChapter.fact}</p>
                 <span className={s.panelUnlocked}>✓ Unlocked</span>
+                {user && (
+                  <button
+                    className={s.downloadBtn}
+                    onClick={handleDownloadMilestone}
+                    disabled={downloading}
+                  >
+                    {downloading ? 'Generating…' : '↓ Download milestone'}
+                  </button>
+                )}
               </div>
             ) : (
               <div className={s.panelLocked}>
@@ -216,6 +250,23 @@ export default function CourseMap({ chapters, courseId, onChapterUnlocked }: Cou
           </span>
         </div>
       </div>
+
+      {/* Hidden cert — rendered off-screen for html2canvas capture */}
+      {selectedChapter && createPortal(
+        <div style={{ position: 'fixed', top: '-9999px', left: '-9999px', zIndex: -1 }}>
+          <div ref={certRef}>
+            <CertMilestone
+              city={selectedChapter.city}
+              regionTitle={selectedChapter.regionTitle}
+              chapterTitle={selectedChapter.title}
+              studentName={user?.displayName ?? 'Student'}
+              litProvinces={litProvinces}
+              date={new Date().toISOString()}
+            />
+          </div>
+        </div>,
+        document.body
+      )}
     </div>
   )
 }

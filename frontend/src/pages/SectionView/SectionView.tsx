@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import rehypeHighlight from 'rehype-highlight'
+import type { PluggableList } from 'unified'
 import CodeBlock from '../../components/CodeBlock/CodeBlock'
 import type { Stage, SectionData } from '../../types/section'
 import QuizStage from './QuizStage'
@@ -15,7 +16,7 @@ import s from './SectionView.module.css'
 const ReactMarkdown = lazy(() => import('react-markdown'))
 
 // Stable references — defined outside components to avoid recreating on every render
-const rehypePlugins = [rehypeHighlight] as const
+const rehypePlugins: PluggableList = [rehypeHighlight]
 const mdComponents = { pre: CodeBlock } as const
 
 export default function SectionView() {

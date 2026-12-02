@@ -178,6 +178,22 @@
   color: var(--success);
 }
 
+.downloadBtn {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--success);
+  background: var(--success-bg);
+  border: 1px solid var(--success-bd);
+  border-radius: 6px;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: filter var(--t-fast) var(--ease);
+  margin-top: 4px;
+}
+.downloadBtn:hover:not(:disabled) { filter: brightness(1.08); }
+.downloadBtn:disabled { opacity: .6; cursor: default; }
+
 .panelLocked {
   display: flex;
   flex-direction: column;

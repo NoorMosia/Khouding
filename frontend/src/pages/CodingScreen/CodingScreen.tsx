@@ -394,7 +394,7 @@ export default function CodingScreen() {
                   tabCompletion: 'off',
                   wordBasedSuggestions: 'off',
                   parameterHints: { enabled: false },
-                  hover: { enabled: false },
+                  hover: { enabled: 'off' as const },
                   occurrencesHighlight: 'off',
                   selectionHighlight: false,
                   codeLens: false,

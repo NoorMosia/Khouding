@@ -9,8 +9,9 @@ interface CheatPanelProps {
 }
 
 // Stable references — outside the component to avoid re-creation on every render
-const rehypePlugins = [rehypeHighlight] as const
-const remarkPlugins = [remarkGfm] as const
+import type { PluggableList } from 'unified'
+const rehypePlugins: PluggableList = [rehypeHighlight]
+const remarkPlugins: PluggableList = [remarkGfm]
 const mdComponents  = { pre: CodeBlock } as const
 
 export default function CheatPanel({ markdown }: CheatPanelProps) {
