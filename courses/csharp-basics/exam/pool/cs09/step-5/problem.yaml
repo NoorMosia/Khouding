@@ -1,0 +1,14 @@
+id: cs09-step-5
+title: "Find highest month and annual total from 12 months"
+difficulty: 3
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "400\n50\n100\n200\n150\n75\n60\n90\n110\n80\n70\n120", note: peak in month 1 }
+  - { stdin: "50\n100\n200\n150\n75\n60\n90\n110\n80\n70\n120\n400", note: peak in month 12 }
+  - { stdin: "50\n100\n200\n350\n75\n60\n90\n110\n80\n70\n120\n130", note: peak in middle month 4 }
+  - { stdin: "100\n100\n100\n100\n100\n100\n100\n100\n100\n100\n100\n100", note: all equal first month wins }

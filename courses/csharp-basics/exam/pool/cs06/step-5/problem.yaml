@@ -1,0 +1,14 @@
+id: cs06-step-5
+title: "Print months until savings goal is reached"
+difficulty: 3
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "1000\n12\n6\n2000", note: goal reached early at month 2 }
+  - { stdin: "1000\n12\n6\n12000", note: goal reached at last month }
+  - { stdin: "1000\n12\n6\n20000", note: goal not reached in 12 months }
+  - { stdin: "1000\n6\n5\n0", note: goal of zero reached immediately at month 1 }

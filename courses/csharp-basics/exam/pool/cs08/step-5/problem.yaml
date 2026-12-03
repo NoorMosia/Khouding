@@ -1,0 +1,14 @@
+id: cs08-step-5
+title: "Print scaled recipe with header"
+difficulty: 3
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "4\n8\n2\nFlour\n400\ng\nButter\n200\ng\nSugar\n100\ng\nSalt\n5\ng", note: scale down with two trace amounts }
+  - { stdin: "4\n2\n2\nFlour\n400\ng\nButter\n200\ng\nSugar\n100\ng\nSalt\n5\ng", note: same servings no scaling }
+  - { stdin: "4\n8\n1\nFlour\n400\ng", note: single ingredient scale down }
+  - { stdin: "2\n4\n2\nFlour\n300\ng\nMilk\n250\nml", note: scale up two ingredients }

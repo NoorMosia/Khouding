@@ -27,11 +27,12 @@ type ProvinceState = 'done' | 'next' | 'fog'
 interface CourseMapProps {
   chapters: ChapterNav[]
   courseId: string
+  onPassedTestsChange?: (passed: Set<number>) => void
   /** Called after a chapter test is confirmed passed — triggers sidebar refresh */
   onChapterUnlocked?: (chapterNum: number) => void
 }
 
-export default function CourseMap({ chapters, courseId }: CourseMapProps) {
+export default function CourseMap({ chapters, courseId, onPassedTestsChange }: CourseMapProps) {
   const { user } = useAuth()
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
@@ -65,7 +66,9 @@ export default function CourseMap({ chapters, courseId }: CourseMapProps) {
             .catch(() => ({ num: parseInt(ch.number), passed: false }))
         )
     ).then(results => {
-      setPassedTests(new Set(results.filter(r => r.passed).map(r => r.num)))
+      const passed = new Set(results.filter(r => r.passed).map(r => r.num))
+      setPassedTests(passed)
+      onPassedTestsChange?.(passed)
     })
   }, [user, courseId]) // eslint-disable-line react-hooks/exhaustive-deps
 

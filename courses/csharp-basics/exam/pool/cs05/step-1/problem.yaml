@@ -1,0 +1,14 @@
+id: cs05-step-1
+title: "Read one book and print its fine"
+difficulty: 1
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "Harry Potter\n0", note: zero days no fine }
+  - { stdin: "Harry Potter\n10", note: ten days overdue }
+  - { stdin: "Harry Potter\n-3", note: negative days not overdue fine is 0 }
+  - { stdin: "Harry Potter\n1", note: one day overdue minimum positive fine }

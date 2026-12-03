@@ -1,0 +1,14 @@
+id: cs03-step-4
+title: "Find and print top scorer"
+difficulty: 3
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "Lions\nEagles\n0", note: no goals top scorer is none }
+  - { stdin: "Lions\nEagles\n1\nA\nCosta\n23", note: one goal one scorer }
+  - { stdin: "Lions\nEagles\n3\nA\nCosta\n23\nB\nRao\n55\nA\nCosta\n78", note: clear top scorer with two goals }
+  - { stdin: "Lions\nEagles\n4\nA\nCosta\n23\nB\nRao\n34\nA\nNkosi\n67\nB\nRao\n89", note: tie at two goals each first occurrence Costa wins }

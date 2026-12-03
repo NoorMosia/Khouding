@@ -1,0 +1,14 @@
+id: cs07-step-2
+title: "Read multiple runners and print each formatted time"
+difficulty: 1
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "1\nAlice\n180", note: single runner }
+  - { stdin: "2\nAlice\n180\nBob\n205", note: two runners }
+  - { stdin: "3\nAlice\n180\nBob\n205\nCarol\n173", note: three runners }
+  - { stdin: "5\nAlice\n180\nBob\n205\nCarol\n173\nDan\n310\nEve\n198", note: five runners }

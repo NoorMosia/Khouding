@@ -1,0 +1,14 @@
+id: cs01-step-4
+title: "Apply discount and print total"
+difficulty: 2
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "1\nBread\n200\n2", note: subtotal 400 no discount }
+  - { stdin: "2\nCheese\n600\n2\nMilk\n120\n2", note: subtotal 1440 triggers discount }
+  - { stdin: "2\nRice\n500\n2\nOil\n1\n1", note: subtotal exactly 1001 triggers discount }
+  - { stdin: "3\nApple juice\n300\n2\nBread\n200\n2\nMilk\n120\n1", note: subtotal exactly 1000 no discount }

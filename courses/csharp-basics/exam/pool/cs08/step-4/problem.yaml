@@ -1,0 +1,14 @@
+id: cs08-step-4
+title: "Flag trace amounts when scaled to 0"
+difficulty: 3
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "4\n2\n2\nFlour\n400\ng\nButter\n200\ng\nSugar\n100\ng\nSalt\n5\ng", note: no trace amounts same servings }
+  - { stdin: "4\n8\n1\nFlour\n400\ng\nButter\n200\ng\nSugar\n100\ng\nSalt\n5\ng", note: salt becomes trace amount }
+  - { stdin: "10\n1\n2\nFlour\n2\ng\nSalt\n1\ng", note: all ingredients become trace }
+  - { stdin: "4\n8\n3\nFlour\n400\ng\nButter\n200\ng\nSugar\n100\ng\nSalt\n5\ng", note: mix of normal and trace }

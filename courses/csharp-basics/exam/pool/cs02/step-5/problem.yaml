@@ -1,0 +1,14 @@
+id: cs02-step-5
+title: "Print highest and lowest subject"
+difficulty: 3
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "3\nMaths\n75\nEnglish\n60\nScience\n90", note: clear highest and lowest }
+  - { stdin: "3\nMaths\n50\nEnglish\n50\nScience\n50", note: all equal first occurrence wins }
+  - { stdin: "1\nMaths\n75", note: single subject is both highest and lowest }
+  - { stdin: "4\nMaths\n100\nEnglish\n0\nScience\n50\nHistory\n83", note: extreme marks at first and second positions }

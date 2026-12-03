@@ -1,0 +1,14 @@
+id: cs07-step-1
+title: "Read one runner and print formatted time"
+difficulty: 1
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "Alice\n180", note: exactly three minutes }
+  - { stdin: "Bob\n45", note: under one minute single digit seconds need padding }
+  - { stdin: "Carol\n3661", note: over one hour }
+  - { stdin: "Dan\n0", note: edge zero seconds }

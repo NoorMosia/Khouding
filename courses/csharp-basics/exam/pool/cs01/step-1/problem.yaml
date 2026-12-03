@@ -1,0 +1,15 @@
+id: cs01-step-1
+title: "Read one item and print its line total"
+difficulty: 1
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "Bread\n200\n2",       note: normal item }
+  - { stdin: "Apple juice\n150\n3", note: multi-word name }
+  - { stdin: "Cheese\n600\n1",      note: quantity of one }
+  - { stdin: "Rice\n80\n10",        note: larger quantity }
+  - { stdin: "Milk\n0\n5",          note: edge - zero price }

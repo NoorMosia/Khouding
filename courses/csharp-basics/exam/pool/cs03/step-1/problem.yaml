@@ -1,0 +1,14 @@
+id: cs03-step-1
+title: "Read team names and print match header"
+difficulty: 1
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "Lions\nEagles", note: normal team names }
+  - { stdin: "Real Madrid\nBarcelona", note: multi-word team names }
+  - { stdin: "Ajax\nPSV", note: short abbreviation names }
+  - { stdin: "City\nUnited", note: common nickname names }

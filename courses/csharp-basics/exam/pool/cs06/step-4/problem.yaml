@@ -1,0 +1,14 @@
+id: cs06-step-4
+title: "Show interest on the last month line"
+difficulty: 3
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "1000\n1\n6", note: one month last month is also first }
+  - { stdin: "1000\n3\n6", note: three months last month shows interest }
+  - { stdin: "500\n6\n5", note: six months }
+  - { stdin: "500\n12\n4", note: twelve months }

@@ -38,3 +38,77 @@
 .resumeLink:hover { text-decoration: underline; }
 
 /* ── Map area handed off to CourseMap component ───────────────────────────── */
+
+/* ── Final exam card ─────────────────────────────────────────────────────── */
+.examSection {
+  padding: 24px 36px 48px;
+}
+
+.examCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 28px;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.examUnlocked {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.examLocked {
+  opacity: .5;
+}
+
+.examLeft { flex: 1; }
+
+.examLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 6px;
+}
+
+.examUnlocked .examLabel { color: var(--accent); }
+
+.examTitle {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  margin-bottom: 6px;
+}
+
+.examDesc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.examRight { flex-shrink: 0; }
+
+.examBtn {
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 11px 22px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  text-decoration: none;
+  transition: filter var(--t-fast) var(--ease);
+  display: inline-block;
+}
+.examBtn:hover { filter: brightness(1.08); }
+
+.examProgress {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-faint);
+}

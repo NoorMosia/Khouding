@@ -1,0 +1,14 @@
+id: cs04-step-1
+title: "Read one dish and print its price"
+difficulty: 1
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "Burger\n850", note: normal dish }
+  - { stdin: "Water\n0", note: edge zero price }
+  - { stdin: "Steak\n2500", note: expensive dish }
+  - { stdin: "Soup of the day\n600", note: multi-word dish name }

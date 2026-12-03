@@ -1,0 +1,14 @@
+id: cs05-step-5
+title: "Print fines with on-time and overdue summary"
+difficulty: 3
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "2\nHarry Potter\n0\nDune\n-1", note: all on time zero fines }
+  - { stdin: "2\nHarry Potter\n10\nDune\n5", note: all overdue }
+  - { stdin: "3\nHarry Potter\n200\nDune\n-1\nFoundation\n0", note: mix overdue on time and boundary }
+  - { stdin: "4\nHarry Potter\n1\nDune\n5\nFoundation\n200\nNeuromancer\n-2", note: four books two overdue two on time }

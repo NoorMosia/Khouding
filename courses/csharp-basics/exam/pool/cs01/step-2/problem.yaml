@@ -1,0 +1,14 @@
+id: cs01-step-2
+title: "Read multiple items and print each line total"
+difficulty: 1
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "1\nBread\n200\n2", note: single item }
+  - { stdin: "2\nApple juice\n150\n3\nCheese\n600\n1", note: two items }
+  - { stdin: "3\nRice\n80\n10\nMilk\n120\n2\nEggs\n300\n6", note: three items }
+  - { stdin: "5\nBread\n200\n2\nMilk\n120\n1\nCheese\n600\n2\nRice\n80\n5\nOil\n450\n1", note: five items }

@@ -1,0 +1,14 @@
+id: cs07-step-4
+title: "Rank all runners by time"
+difficulty: 3
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "1\nAlice\n180", note: single runner ranked first }
+  - { stdin: "2\nAlice\n180\nBob\n205", note: two runners }
+  - { stdin: "3\nAlice\n180\nBob\n205\nCarol\n173", note: three runners already in order }
+  - { stdin: "5\nAlice\n180\nBob\n205\nCarol\n173\nDan\n310\nEve\n198", note: five runners ranking changes order }

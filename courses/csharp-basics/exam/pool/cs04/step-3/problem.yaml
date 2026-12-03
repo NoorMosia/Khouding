@@ -1,0 +1,14 @@
+id: cs04-step-3
+title: "Print dishes and subtotal"
+difficulty: 2
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "1\nBurger\n850", note: single dish }
+  - { stdin: "2\nBurger\n850\nFries\n400", note: two dishes }
+  - { stdin: "3\nBurger\n850\nFries\n400\nSoda\n300", note: three dishes }
+  - { stdin: "4\nSteak\n2500\nSalad\n650\nWine\n1200\nDessert\n800", note: four dishes }

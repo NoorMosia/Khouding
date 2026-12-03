@@ -1,0 +1,14 @@
+id: cs03-step-5
+title: "Print match result"
+difficulty: 3
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "Lions\nEagles\n0", note: no goals draw }
+  - { stdin: "Lions\nEagles\n3\nA\nCosta\n23\nB\nRao\n55\nA\nNkosi\n78", note: team A wins 2-1 }
+  - { stdin: "Lions\nEagles\n4\nB\nRao\n10\nB\nRao\n34\nA\nCosta\n67\nB\nMuller\n89", note: team B wins 1-3 }
+  - { stdin: "Lions\nEagles\n2\nA\nCosta\n30\nB\nRao\n75", note: one goal each draw }

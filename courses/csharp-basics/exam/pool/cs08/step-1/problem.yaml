@@ -1,0 +1,14 @@
+id: cs08-step-1
+title: "Read one ingredient and print it"
+difficulty: 1
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "Flour\n300\ng", note: standard ingredient }
+  - { stdin: "Milk\n250\nml", note: liquid with ml unit }
+  - { stdin: "Salt\n5\ntsp", note: small amount }
+  - { stdin: "Eggs\n3\nwhole", note: whole unit }

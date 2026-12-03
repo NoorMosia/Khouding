@@ -1,0 +1,14 @@
+id: cs06-step-1
+title: "Compute total saved from monthly deposits"
+difficulty: 1
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "1000\n12", note: monthly 1000 for 12 months }
+  - { stdin: "500\n6", note: monthly 500 for 6 months }
+  - { stdin: "250\n1", note: single month }
+  - { stdin: "1500\n24", note: larger deposit over 24 months }

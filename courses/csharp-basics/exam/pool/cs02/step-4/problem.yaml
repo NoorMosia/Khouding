@@ -1,0 +1,14 @@
+id: cs02-step-4
+title: "Print pass or fail verdict"
+difficulty: 2
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "2\nMaths\n75\nEnglish\n80", note: clear pass average 77 }
+  - { stdin: "2\nMaths\n30\nEnglish\n40", note: clear fail average 35 }
+  - { stdin: "2\nMaths\n50\nEnglish\n50", note: exactly 50 is pass }
+  - { stdin: "2\nMaths\n49\nEnglish\n49", note: average 49 is fail }

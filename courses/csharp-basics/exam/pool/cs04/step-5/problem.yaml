@@ -1,0 +1,14 @@
+id: cs04-step-5
+title: "Split bill between diners"
+difficulty: 3
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "2\nBurger\n850\nFries\n400\n1", note: one diner pays full amount }
+  - { stdin: "2\nBurger\n850\nFries\n400\n2", note: two diners even split }
+  - { stdin: "2\nBurger\n850\nFries\n400\n4", note: four diners even split }
+  - { stdin: "3\nSteak\n2500\nSalad\n650\nWine\n1200\n3", note: three diners uneven integer division }

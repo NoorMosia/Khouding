@@ -1,0 +1,14 @@
+id: cs02-step-1
+title: "Read one subject and print formatted line"
+difficulty: 1
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "Maths\n75", note: normal mark }
+  - { stdin: "English\n0", note: edge zero mark }
+  - { stdin: "Science\n100", note: edge perfect score }
+  - { stdin: "History\n50", note: boundary pass mark }

@@ -1,0 +1,14 @@
+id: cs09-step-1
+title: "Print which tiers are used"
+difficulty: 1
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "50", note: tier 1 only 50 units }
+  - { stdin: "150", note: tiers 1 and 2 }
+  - { stdin: "350", note: all three tiers }
+  - { stdin: "100", note: exactly at tier 1 boundary }

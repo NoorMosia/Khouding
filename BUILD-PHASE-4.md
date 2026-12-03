@@ -30,16 +30,21 @@
 #### Content structure
 
 ```
-courses/csharp-basics/sections/9.E-course-exam/
-  exam.yaml          — source of truth (see schema below)
+courses/csharp-basics/exam/          — course-level, NOT inside any chapter
+  exam.yaml                          — source of truth (see schema below)
   scenario-doc/
-    cs01-shop.md     — full scenario document (like a cheatsheet, shown during exam)
-    cs02-bank.md
-    cs03-student.md
-    ...
+    cs01-shopping-cart.md            — full scenario document shown during exam
+    cs02-student-gradebook.md
+    cs03-soccer-stats.md
+    cs04-restaurant-bill.md
+    cs05-library-fines.md
+    cs06-savings-calculator.md
+    cs07-race-results.md
+    cs08-recipe-scaler.md
+    cs09-electricity-bill.md
   pool/
     cs01/
-      step-1/        — ordinary problem folder (problem.yaml, starter.cs, solution.cs, expected.json)
+      step-1/                        — ordinary problem folder
       step-2/
       step-3/
       step-4/
@@ -47,6 +52,12 @@ courses/csharp-basics/sections/9.E-course-exam/
     cs02/
       ...
 ```
+
+#### Unlock condition
+
+The exam is locked until all 9 chapter tests are passed (all regions lit).
+It is shown on the course map as a greyed-out element until that condition is met.
+Once unlocked it becomes clickable and routes to the exam screen.
 
 #### `exam.yaml` schema
 

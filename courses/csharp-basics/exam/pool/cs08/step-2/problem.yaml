@@ -1,0 +1,14 @@
+id: cs08-step-2
+title: "Scale one ingredient and print"
+difficulty: 1
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "4\n8\nFlour\n400\ng", note: scale up double servings }
+  - { stdin: "4\n2\nFlour\n400\ng", note: scale down half servings }
+  - { stdin: "4\n4\nFlour\n400\ng", note: same servings no change }
+  - { stdin: "4\n8\nSalt\n5\ng", note: scale up small amount rounds to 0 }

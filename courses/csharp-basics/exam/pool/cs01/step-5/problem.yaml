@@ -1,0 +1,14 @@
+id: cs01-step-5
+title: "Full formatted receipt"
+difficulty: 3
+grading: stdout-match
+languages: [csharp]
+starter:
+  csharp: [starter.cs]
+solution:
+  csharp: [solution.cs]
+cases:
+  - { stdin: "1\nBread\n200\n2", note: single item no discount }
+  - { stdin: "2\nCheese\n600\n2\nMilk\n120\n2", note: two items with discount }
+  - { stdin: "3\nRice\n80\n10\nMilk\n120\n2\nEggs\n300\n6", note: three items with discount }
+  - { stdin: "4\nApple juice\n150\n3\nBread\n200\n2\nCheese\n600\n1\nRice\n80\n2", note: four items no discount }
