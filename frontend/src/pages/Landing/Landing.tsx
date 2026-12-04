@@ -12,7 +12,7 @@ const COURSES = [
     description: 'Variables, control flow, methods, arrays and collections. The full foundation, drilled to fluency.',
     chapters:    9,
     sections:    47,
-    color:       '#c8f135',   // vivid yellow-green
+    gradient:    'linear-gradient(135deg, #1a0a3e 0%, #6c47d9 100%)',
     status:      'available' as const,
   },
   {
@@ -24,7 +24,7 @@ const COURSES = [
     description: 'Object-oriented design in C#. Classes, inheritance, interfaces, and patterns.',
     chapters:    8,
     sections:    40,
-    color:       '#a78bfa',   // violet
+    gradient:    'linear-gradient(135deg, #2d0a1e 0%, #a0255a 100%)',
     status:      'soon' as const,
   },
   {
@@ -36,7 +36,7 @@ const COURSES = [
     description: 'The same spine as C# Basics, in Java. Finishing C# tells you exactly how this will feel.',
     chapters:    9,
     sections:    45,
-    color:       '#fbbf24',   // amber
+    gradient:    'linear-gradient(135deg, #1a0f00 0%, #c97b2a 100%)',
     status:      'soon' as const,
   },
   {
@@ -48,8 +48,62 @@ const COURSES = [
     description: 'Variables to functions in Python. Clean, readable, drilled until it sticks.',
     chapters:    9,
     sections:    45,
-    color:       '#34d399',   // emerald
+    gradient:    'linear-gradient(135deg, #001a0f 0%, #2a9e63 100%)',
     status:      'soon' as const,
+  },
+]
+
+const CATEGORIES = [
+  {
+    title:    'Language Basics',
+    desc:     'Master the fundamentals of a programming language from scratch.',
+    courses:  4,
+    hours:    120,
+  },
+  {
+    title:    'Data Structures',
+    desc:     'Learn essential data structures for efficient problem solving.',
+    courses:  3,
+    hours:    80,
+  },
+  {
+    title:    'Advanced Algorithms',
+    desc:     'Deep dive into complex algorithms and computational thinking.',
+    courses:  2,
+    hours:    100,
+  },
+  {
+    title:    'Programming Concepts',
+    desc:     'Advanced paradigms: OOP, functional patterns, and software design.',
+    courses:  3,
+    hours:    90,
+  },
+]
+
+const FEATURES = [
+  {
+    title: 'Interactive coding',
+    desc:  'Practice directly in your browser with real-time feedback and auto-grading.',
+  },
+  {
+    title: 'It grades your code',
+    desc:  'Hidden tests run your work like a judge. No partial credit for guessing.',
+  },
+  {
+    title: 'Certificates',
+    desc:  'Earn certificates upon completion to show what you actually know.',
+  },
+  {
+    title: 'Your pace',
+    desc:  'Self-paced, nothing locked. Jump around, come back, pick up where you left off.',
+  },
+  {
+    title: 'A real standard',
+    desc:  'Textbook-depth content. Finish a course and you can actually use the skill.',
+  },
+  {
+    title: 'The map fills in',
+    desc:  'Your progress is visualised as a world map — only real work lights it up.',
   },
 ]
 
@@ -59,101 +113,108 @@ export default function Landing() {
   return (
     <div className={s.page}>
 
-      {/* ── Hero ──────────────────────────────────────────────────────── */}
+      {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <section className={s.hero}>
         <div className={s.heroOverlay} />
         <div className={s.heroContent}>
-          <p className={s.heroEyebrow}>khouding</p>
           <h1 className={s.heroSlogan}>
-            Learn to code<br />like it&apos;s 2016.
+            Learn to Code,<br />Build Your Future
           </h1>
           <p className={s.heroSub}>
-            University-standard courses. A built-in editor that grades your work
-            the way a professor would. No AI writing it for you.
+            Master programming from basics to advanced topics with interactive
+            lessons, real-world projects, and a grading system that tells the truth.
           </p>
           <div className={s.heroCta}>
-            <Link to={user ? '/courses/csharp-basics' : '/auth/register'} className={s.ctaPrimary}>
-              {user ? 'Continue learning' : 'Start for free'}
+            <Link to="/courses" className={s.ctaPrimary}>Explore Courses</Link>
+            <Link to={user ? '/courses/csharp-basics' : '/auth/register'} className={s.ctaSecondary}>
+              {user ? 'Continue learning' : 'Start free trial'}
             </Link>
-            <Link to="/courses" className={s.ctaSecondary}>
-              Browse courses
-            </Link>
+          </div>
+
+          {/* Stats row */}
+          <div className={s.stats}>
+            <div className={s.stat}>
+              <span className={s.statNum}>9</span>
+              <span className={s.statLabel}>Chapters</span>
+            </div>
+            <div className={s.statDivider} />
+            <div className={s.stat}>
+              <span className={s.statNum}>47</span>
+              <span className={s.statLabel}>Sections</span>
+            </div>
+            <div className={s.statDivider} />
+            <div className={s.stat}>
+              <span className={s.statNum}>536</span>
+              <span className={s.statLabel}>Problems</span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── Three pillars ─────────────────────────────────────────────── */}
-      <section className={s.pillars}>
-        <div className={s.pillarsInner}>
-          <div className={s.pillar}>
-            <div className={s.pillarImg}>
-              <img src="/images/readingTextbook.jpg" alt="Student reading a programming textbook" />
-            </div>
-            <h3 className={s.pillarTitle}>A real standard</h3>
-            <p className={s.pillarDesc}>
-              Textbook-depth content, not video skimming. Finish a course and you actually know it.
-            </p>
+      {/* ── Categories ────────────────────────────────────────────────────── */}
+      <section className={s.section} id="categories">
+        <div className={s.sectionInner}>
+          <div className={s.sectionHead}>
+            <h2 className={s.sectionTitle}>Explore Categories</h2>
+            <p className={s.sectionSub}>Choose your learning path from our comprehensive curriculum</p>
           </div>
-
-          <div className={s.pillar}>
-            <div className={s.pillarImg}>
-              <img src="/images/grading.jpg" alt="Exam paper being graded" />
-            </div>
-            <h3 className={s.pillarTitle}>It grades your code</h3>
-            <p className={s.pillarDesc}>
-              Hidden tests run your work like a judge. The map only fills in if you can really do it.
-            </p>
-          </div>
-
-          <div className={s.pillar}>
-            <div className={s.pillarImg}>
-              <img src="/images/man coding.jpg" alt="Developer coding at a laptop" />
-            </div>
-            <h3 className={s.pillarTitle}>Your pace</h3>
-            <p className={s.pillarDesc}>
-              Self-paced, nothing locked. Jump around, come back, pick up where you left off.
-            </p>
+          <div className={s.categoryGrid}>
+            {CATEGORIES.map(cat => (
+              <Link to="/courses" key={cat.title} className={s.categoryCard}>
+                <h3 className={s.categoryTitle}>{cat.title}</h3>
+                <p className={s.categoryDesc}>{cat.desc}</p>
+                <div className={s.categoryMeta}>
+                  <span>{cat.courses} courses</span>
+                  <span>{cat.hours}+ hours</span>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ── Courses ───────────────────────────────────────────────────── */}
-      <section className={s.courses}>
-        <div className={s.coursesInner}>
-          <div className={s.coursesHead}>
-            <h2 className={s.coursesTitle}>Courses</h2>
-            <p className={s.coursesSub}>One idea, drilled to fluency. Pick a language and start.</p>
+      {/* ── Courses ───────────────────────────────────────────────────────── */}
+      <section className={s.section} id="courses">
+        <div className={s.sectionInner}>
+          <div className={s.sectionHead}>
+            <h2 className={s.sectionTitle}>Popular Courses</h2>
+            <p className={s.sectionSub}>Top-rated courses loved by students</p>
           </div>
-
           <div className={s.courseGrid}>
             {COURSES.map(course => (
               course.status === 'available' ? (
                 <Link key={course.id} to={`/courses/${course.id}`} className={s.courseCard}>
-                  <CourseCover id={course.id} title={course.title} lang={course.lang} color={course.color} />
-                  <div className={s.courseCardBody}>
-                    <div className={s.courseCardMeta}>
+                  <div className={s.courseCover} style={{ background: course.gradient }}>
+                    <span className={s.coverLang}>{course.lang}</span>
+                    <span className={s.coverTitle}>{course.title}</span>
+                  </div>
+                  <div className={s.courseBody}>
+                    <div className={s.courseMeta}>
                       <span className={s.courseDomain}>{course.domain}</span>
                       <span className={s.courseLevel}>{course.level}</span>
                     </div>
-                    <h3 className={s.courseCardTitle}>{course.title}</h3>
-                    <p className={s.courseCardDesc}>{course.description}</p>
-                    <div className={s.courseCardFoot}>
-                      <span className={s.courseCardStats}>{course.chapters} ch · {course.sections} sec</span>
-                      <span className={s.courseCardCta}>Start free →</span>
+                    <h3 className={s.courseTitle}>{course.title}</h3>
+                    <p className={s.courseDesc}>{course.description}</p>
+                    <div className={s.courseFoot}>
+                      <span className={s.courseStats}>{course.chapters} ch · {course.sections} sec</span>
+                      <span className={s.courseCta}>Start free →</span>
                     </div>
                   </div>
                 </Link>
               ) : (
                 <div key={course.id} className={`${s.courseCard} ${s.courseCardSoon}`}>
-                  <CourseCover id={course.id} title={course.title} lang={course.lang} color={course.color} muted />
-                  <div className={s.courseCardBody}>
-                    <div className={s.courseCardMeta}>
+                  <div className={s.courseCover} style={{ background: course.gradient, opacity: 0.5 }}>
+                    <span className={s.coverLang}>{course.lang}</span>
+                    <span className={s.coverTitle}>{course.title}</span>
+                  </div>
+                  <div className={s.courseBody}>
+                    <div className={s.courseMeta}>
                       <span className={s.courseDomain}>{course.domain}</span>
                       <span className={s.courseLevel}>{course.level}</span>
                       <span className={s.soonBadge}>soon</span>
                     </div>
-                    <h3 className={s.courseCardTitle}>{course.title}</h3>
-                    <p className={s.courseCardDesc}>{course.description}</p>
+                    <h3 className={s.courseTitle}>{course.title}</h3>
+                    <p className={s.courseDesc}>{course.description}</p>
                   </div>
                 </div>
               )
@@ -162,22 +223,35 @@ export default function Landing() {
         </div>
       </section>
 
-    </div>
-  )
-}
+      {/* ── Why Us ────────────────────────────────────────────────────────── */}
+      <section className={s.section} id="why" style={{ background: 'var(--surface)' }}>
+        <div className={s.sectionInner}>
+          <div className={s.sectionHead}>
+            <h2 className={s.sectionTitle}>Why Choose khouding?</h2>
+            <p className={s.sectionSub}>Everything you need to actually learn programming</p>
+          </div>
+          <div className={s.featureGrid}>
+            {FEATURES.map(f => (
+              <div key={f.title} className={s.featureCard}>
+                <h3 className={s.featureTitle}>{f.title}</h3>
+                <p className={s.featureDesc}>{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-// ── Course cover card ─────────────────────────────────────────────────────
+      {/* ── CTA banner ────────────────────────────────────────────────────── */}
+      <section className={s.cta}>
+        <div className={s.ctaInner}>
+          <h2 className={s.ctaTitle}>Start Learning Today</h2>
+          <p className={s.ctaDesc}>Join students already building real skills on khouding.</p>
+          <Link to={user ? '/courses' : '/auth/register'} className={s.ctaBannerBtn}>
+            {user ? 'Continue learning' : 'Get started for free'}
+          </Link>
+        </div>
+      </section>
 
-function CourseCover({ id, title, muted = false }: {
-  id: string
-  title: string
-  lang: string
-  color: string
-  muted?: boolean
-}) {
-  return (
-    <div className={s.cover} style={{ opacity: muted ? 0.45 : 1 }}>
-      <img src={`/images/${id}.svg`} alt={title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
     </div>
   )
 }

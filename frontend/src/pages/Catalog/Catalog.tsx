@@ -6,23 +6,27 @@ import type { ApiCourseSummary } from '../../api/types'
 import s from './Catalog.module.css'
 
 const COURSE_META: Record<string, {
-  lang: string; domain: string; level: string; color: string;
+  lang: string; domain: string; level: string; gradient: string;
   description: string
 }> = {
   'csharp-basics': {
-    lang: 'C#', domain: 'Systems', level: 'Beginner', color: '#c8f135',
+    lang: 'C#', domain: 'Systems', level: 'Beginner',
+    gradient: 'linear-gradient(135deg, #1a0a3e 0%, #6c47d9 100%)',
     description: 'Variables, control flow, methods, arrays and collections. The full foundation.',
   },
   'csharp-classes': {
-    lang: 'C#', domain: 'Systems', level: 'Intermediate', color: '#a78bfa',
+    lang: 'C#', domain: 'Systems', level: 'Intermediate',
+    gradient: 'linear-gradient(135deg, #2d0a1e 0%, #a0255a 100%)',
     description: 'Object-oriented design in C#. Classes, inheritance, interfaces, and patterns.',
   },
   'java-basics': {
-    lang: 'Java', domain: 'Systems', level: 'Beginner', color: '#fbbf24',
+    lang: 'Java', domain: 'Systems', level: 'Beginner',
+    gradient: 'linear-gradient(135deg, #1a0f00 0%, #c97b2a 100%)',
     description: 'The same spine as C# Basics, in Java.',
   },
   'python-basics': {
-    lang: 'Python', domain: 'Scripting', level: 'Beginner', color: '#34d399',
+    lang: 'Python', domain: 'Scripting', level: 'Beginner',
+    gradient: 'linear-gradient(135deg, #001a0f 0%, #2a9e63 100%)',
     description: 'Variables to functions in Python. Clean, readable, drilled until it sticks.',
   },
 }
@@ -129,8 +133,15 @@ function CourseCard({ course, pct }: { course: ApiCourseSummary; pct: number }) 
   const inner = (
     <>
       {/* Cover */}
-      <div className={s.cover} style={{ opacity: available ? 1 : 0.45 }}>
-        <img src={`/images/${course.id}.svg`} alt={course.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+      <div
+        className={s.cover}
+        style={{
+          background: meta?.gradient ?? 'linear-gradient(135deg, #1a0a3e 0%, #6c47d9 100%)',
+          opacity: available ? 1 : 0.5,
+        }}
+      >
+        <span className={s.coverLang}>{meta?.lang ?? course.title.split(' ')[0]}</span>
+        <span className={s.coverTitle}>{course.title}</span>
         {pct > 0 && (
           <div className={s.coverBar}>
             <div className={s.coverBarFill} style={{ width: `${pct}%` }} />

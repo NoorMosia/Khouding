@@ -1,14 +1,23 @@
 .nav {
-  height: 54px;
+  height: 68px;
   display: flex;
   align-items: center;
-  padding: 0 20px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 100;
   transition: background var(--t-slow) var(--ease), border-color var(--t-slow) var(--ease);
+}
+
+.inner {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
 }
 
 /* ── Logo ────────────────────────────────────────────────────────────────── */
@@ -21,9 +30,9 @@
   color: var(--text);
   text-decoration: none;
   user-select: none;
+  flex-shrink: 0;
 }
 
-/* I-beam cursor replacing the 'i' */
 .cursor {
   display: inline-block;
   width: 2px;
@@ -47,12 +56,31 @@
 .cursor::before { top: 0; }
 .cursor::after  { bottom: 0; }
 
-/* ── Right side ──────────────────────────────────────────────────────────── */
-.right {
-  margin-left: auto;
+/* ── Centre nav links ────────────────────────────────────────────────────── */
+.links {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 6px;
+  flex: 1;
+}
+
+.navLink {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.navLink:hover { color: var(--text); background: var(--surface-2); }
+
+/* ── Right side ──────────────────────────────────────────────────────────── */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 /* ── Theme toggle pill ───────────────────────────────────────────────────── */
@@ -62,7 +90,6 @@
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 3px;
-  transition: background var(--t-slow) var(--ease), border-color var(--t-slow) var(--ease);
 }
 
 .toggleBtn {
@@ -76,44 +103,57 @@
   cursor: pointer;
   transition: all var(--t-fast) var(--ease);
 }
-
 .toggleBtn.active {
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 600;
 }
 
-/* ── Log in button ───────────────────────────────────────────────────────── */
+/* ── Auth buttons ────────────────────────────────────────────────────────── */
 .loginBtn {
   font-family: var(--font-ui);
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 7px 15px;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 8px 18px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   cursor: pointer;
   transition: border-color var(--t-fast) var(--ease);
   text-decoration: none;
 }
-.loginBtn:hover { border-color: var(--accent); }
+.loginBtn:hover { border-color: var(--accent); color: var(--accent); }
+
+.signupBtn {
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--accent);
+  color: var(--accent-fg);
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter var(--t-fast) var(--ease);
+}
+.signupBtn:hover { filter: brightness(1.08); }
 
 /* ── Avatar ──────────────────────────────────────────────────────────────── */
 .avatar {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: var(--accent-soft);
   color: var(--accent);
   display: grid;
   place-items: center;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   border: none;
   transition: box-shadow var(--t-fast) var(--ease);
-  position: relative;
 }
 .avatar:hover,
 .avatar.open { box-shadow: 0 0 0 2px var(--accent); }
@@ -121,10 +161,10 @@
 /* ── Dropdown menu ───────────────────────────────────────────────────────── */
 .menu {
   position: fixed;
-  right: 18px;
-  top: 62px;
+  right: 48px;
+  top: 76px;
   z-index: 200;
-  width: 210px;
+  width: 220px;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 11px;
@@ -133,16 +173,9 @@
   opacity: 0;
   transform: translateY(-6px);
   pointer-events: none;
-  transition:
-    opacity   var(--t-fast) var(--ease),
-    transform var(--t-fast) var(--ease);
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 }
-
-.menu.show {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
+.menu.show { opacity: 1; transform: none; pointer-events: auto; }
 
 .menuWho {
   padding: 9px 11px;
@@ -150,12 +183,7 @@
   margin-bottom: 4px;
 }
 .menuName  { font-weight: 600; font-size: 13.5px; }
-.menuEmail {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--text-muted);
-  margin-top: 1px;
-}
+.menuEmail { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); margin-top: 1px; }
 
 .menuGroup {
   font-family: var(--font-mono);
@@ -181,27 +209,14 @@
   text-decoration: none;
 }
 .menuItem:hover { background: var(--surface); color: var(--text); }
-.menuItem.current { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.menuItem.soon { color: var(--text-faint); cursor: default; }
-.menuItem.soon:hover { background: transparent; color: var(--text-faint); }
+.menuItem.soon  { color: var(--text-faint); cursor: default; }
+.menuItem.soon:hover { background: transparent; }
 
-.menuTiny {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  color: var(--text-faint);
-}
+.menuTiny { font-family: var(--font-mono); font-size: 9.5px; color: var(--text-faint); }
 
-.menuDivider {
-  border: none;
-  border-top: 1px solid var(--border-soft);
-  margin: 4px 0;
-}
+.menuDivider { border: none; border-top: 1px solid var(--border-soft); margin: 4px 0; }
 
-.menuTheme {
-  display: flex;
-  gap: 4px;
-  padding: 4px 6px;
-}
+.menuTheme { display: flex; gap: 4px; padding: 4px 6px; }
 
 .menuThemeBtn {
   flex: 1;
@@ -216,9 +231,9 @@
   transition: all var(--t-fast) var(--ease);
 }
 .menuThemeBtn:hover { border-color: var(--accent); color: var(--text); }
-.menuThemeBtn.activeTheme {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent);
-  font-weight: 600;
+.menuThemeBtn.activeTheme { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+@media (max-width: 768px) {
+  .inner { padding: 0 20px; gap: 16px; }
+  .links { display: none; }
 }

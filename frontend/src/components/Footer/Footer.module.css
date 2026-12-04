@@ -1,32 +1,52 @@
 .footer {
   border-top: 1px solid var(--border-soft);
   background: var(--surface);
-  padding: 20px 32px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
   transition: background var(--t-slow) var(--ease), border-color var(--t-slow) var(--ease);
 }
 
+.inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px 48px 40px;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 80px;
+}
+
+@media (max-width: 768px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 40px 24px 32px;
+  }
+}
+
+/* Brand column */
 .brand {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.logo {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--text);
   display: inline-flex;
   align-items: center;
   text-decoration: none;
+  width: fit-content;
 }
 
 .cursor {
   display: inline-block;
   width: 2px;
-  height: 13px;
+  height: 16px;
   background: var(--accent);
   margin: 0 1px;
   position: relative;
-  top: 1px;
+  top: 2px;
   transition: background var(--t-slow) var(--ease);
 }
 .cursor::before,
@@ -42,27 +62,71 @@
 .cursor::before { top: 0; }
 .cursor::after  { bottom: 0; }
 
-.links {
+.tagline {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 32ch;
+}
+
+/* Columns */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+@media (max-width: 768px) {
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.column {
   display: flex;
-  gap: 18px;
-  align-items: center;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.columnTitle {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.columnLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .link {
-  font-size: 12.5px;
-  color: var(--text-faint);
+  font-size: 13px;
+  color: var(--text-muted);
   text-decoration: none;
   transition: color var(--t-fast) var(--ease);
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-family: var(--font-ui);
-  padding: 0;
+  width: fit-content;
 }
-.link:hover { color: var(--text-muted); }
+.link:hover { color: var(--text); }
 
-.right {
-  margin-left: auto;
+/* Bottom bar */
+.bottom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 48px;
+  border-top: 1px solid var(--border-soft);
+}
+
+@media (max-width: 768px) {
+  .bottom {
+    padding: 20px 24px;
+  }
+}
+
+.copyright {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--text-faint);

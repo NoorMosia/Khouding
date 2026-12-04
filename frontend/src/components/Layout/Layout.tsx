@@ -5,11 +5,18 @@ import s from './Layout.module.css'
 
 export default function Layout() {
   const { pathname } = useLocation()
-  const isAppZone = pathname.includes('/problems/') ||
-    pathname.includes('/sections/') ||
+  
+  // Pages that use AppLayout (sidebar) should not render footer here
+  // This includes /courses/:id and anything under it (sections, exam, etc.)
+  const isAppZone = 
+    pathname.includes('/problems/') ||
     pathname.includes('/tests/') ||
-    (pathname.includes('/courses/') && pathname.split('/').length > 3)
-  const hideFooter = pathname.includes('/problems/') || pathname.includes('/tests/')
+    /^\/courses\/[^/]+/.test(pathname) // /courses/:id and all sub-paths
+  
+  const hideFooter = 
+    pathname.includes('/problems/') || 
+    pathname.includes('/tests/') ||
+    /^\/courses\/[^/]+/.test(pathname)
 
   return (
     <div className={s.layout}>

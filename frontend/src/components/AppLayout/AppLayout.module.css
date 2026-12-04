@@ -8,7 +8,7 @@
   flex: 1;
   overflow: hidden;
   /* fills the space below Nav */
-  height: calc(100dvh - 54px);
+  height: calc(100dvh - 68px);
 }
 
 /* ── Sidebar ─────────────────────────────────────────────────────────────── */

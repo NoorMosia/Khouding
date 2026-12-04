@@ -90,6 +90,11 @@ if (!string.IsNullOrEmpty(googleClientId) && !string.IsNullOrEmpty(googleClientS
     {
         options.ClientId     = googleClientId;
         options.ClientSecret = googleClientSecret;
+        options.CallbackPath = "/api/auth/callback/google";
+        options.Events.OnTicketReceived = async ctx =>
+        {
+            await OAuthCallbackHandler.HandleAsync(ctx);
+        };
     });
 }
 
@@ -101,7 +106,12 @@ if (!string.IsNullOrEmpty(githubClientId) && !string.IsNullOrEmpty(githubClientS
     {
         options.ClientId     = githubClientId;
         options.ClientSecret = githubClientSecret;
+        options.CallbackPath = "/api/auth/callback/github";
         options.Scope.Add("user:email");
+        options.Events.OnTicketReceived = async ctx =>
+        {
+            await OAuthCallbackHandler.HandleAsync(ctx);
+        };
     });
 }
 

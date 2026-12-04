@@ -1,57 +1,65 @@
 .page {
-  max-width: 1100px;
+  max-width: 640px;
   margin: 0 auto;
-  padding: 36px 48px 48px;
+  padding: 60px 48px 90px;
   width: 100%;
+}
+
+@media (max-width: 768px) {
+  .page { padding: 40px 24px 70px; }
 }
 
 .heading {
   font-family: var(--font-serif);
-  font-size: 22px;
+  font-size: 28px;
   font-weight: 600;
-  margin: 0 0 20px;
+  margin: 0 0 24px;
+  letter-spacing: -.01em;
 }
 
-.heading + .heading { margin-top: 32px; }
+.heading + .heading { margin-top: 48px; }
 
-.field { margin-bottom: 16px; }
+.field { margin-bottom: 20px; }
 
 .field label {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-muted);
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  font-weight: 500;
 }
 
 .fieldValue {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
 }
 
 .loginRow {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   border: 1px solid var(--border-soft);
-  border-radius: 9px;
-  padding: 12px 15px;
-  margin-bottom: 10px;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  transition: border-color var(--t-fast) var(--ease);
 }
+.loginRow:hover { border-color: var(--border); }
 
 .loginIcon {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   background: var(--surface-2);
   display: grid;
   place-items: center;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
   flex-shrink: 0;
 }
 
-.loginLabel { flex: 1; font-size: 14px; }
+.loginLabel { flex: 1; font-size: 15px; }
 
 .loginStatus {
   font-family: var(--font-mono);
@@ -62,13 +70,14 @@
 .reserved {
   border: 1px dashed var(--border);
   border-radius: 10px;
-  padding: 18px;
+  padding: 24px;
   background: var(--bg);
   color: var(--text-faint);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12.5px;
   text-align: center;
-  margin-top: 10px;
+  margin-top: 12px;
+  line-height: 1.6;
 }
 
 .linkBtn {
@@ -87,33 +96,34 @@
 .nameRow {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .nameEdit {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .nameInput {
   font-family: var(--font-ui);
-  font-size: 14px;
-  padding: 7px 11px;
+  font-size: 15px;
+  padding: 9px 13px;
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--bg);
   color: var(--text);
   outline: none;
   transition: border-color var(--t-fast) var(--ease);
-  width: 220px;
+  width: 280px;
+  max-width: 100%;
 }
 .nameInput:focus { border-color: var(--accent); }
 
 .editBtn {
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--accent);
   background: none;
   border: none;
@@ -131,7 +141,7 @@
 }
 
 .fieldError {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--danger);
-  margin: 4px 0 0;
+  margin: 6px 0 0;
 }

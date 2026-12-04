@@ -88,46 +88,24 @@ public static class AuthEndpoints
         });
 
         // GET /api/auth/login/google
-        app.MapGet("/api/auth/login/google", (string? returnUrl, LinkGenerator links, HttpContext ctx) =>
+        app.MapGet("/api/auth/login/google", (string? returnUrl, HttpContext ctx) =>
         {
-            var redirectUri = links.GetUriByName(ctx, "CallbackGoogle")
-                ?? $"{ctx.Request.Scheme}://{ctx.Request.Host}/api/auth/callback/google";
             var props = new AuthenticationProperties
             {
-                RedirectUri = redirectUri,
                 Items = { ["returnUrl"] = returnUrl ?? "/" }
             };
             return Results.Challenge(props, ["Google"]);
         });
 
-        // GET /api/auth/callback/google
-        app.MapGet("/api/auth/callback/google", async (
-            HttpContext ctx,
-            UserManager<IdentityUser> userManager,
-            SignInManager<IdentityUser> signInManager) =>
-            await HandleOAuthCallback(ctx, userManager, signInManager, "Google"))
-        .WithName("CallbackGoogle");
-
         // GET /api/auth/login/github
-        app.MapGet("/api/auth/login/github", (string? returnUrl, LinkGenerator links, HttpContext ctx) =>
+        app.MapGet("/api/auth/login/github", (string? returnUrl, HttpContext ctx) =>
         {
-            var redirectUri = links.GetUriByName(ctx, "CallbackGitHub")
-                ?? $"{ctx.Request.Scheme}://{ctx.Request.Host}/api/auth/callback/github";
             var props = new AuthenticationProperties
             {
-                RedirectUri = redirectUri,
                 Items = { ["returnUrl"] = returnUrl ?? "/" }
             };
             return Results.Challenge(props, ["GitHub"]);
         });
-
-        // GET /api/auth/callback/github
-        app.MapGet("/api/auth/callback/github", async (
-            HttpContext ctx,
-            UserManager<IdentityUser> userManager,
-            SignInManager<IdentityUser> signInManager) =>
-            await HandleOAuthCallback(ctx, userManager, signInManager, "GitHub"))
-        .WithName("CallbackGitHub");
 
         // PUT /api/auth/display-name
         app.MapPut("/api/auth/display-name", async (
@@ -217,59 +195,6 @@ public static class AuthEndpoints
 
             return Results.Ok(new { ok = true });
         });
-    }
-
-    // ── OAuth callback handler (shared for Google + GitHub) ──────────────────
-
-    private static async Task<IResult> HandleOAuthCallback(
-        HttpContext ctx,
-        UserManager<IdentityUser> userManager,
-        SignInManager<IdentityUser> signInManager,
-        string provider)
-    {
-        var info = await signInManager.GetExternalLoginInfoAsync();
-        if (info is null)
-            return Results.Redirect("//auth/login?error=callback_failed");
-
-        // Try sign in with existing external login record
-        var signInResult = await signInManager.ExternalLoginSignInAsync(
-            info.LoginProvider, info.ProviderKey,
-            isPersistent: true, bypassTwoFactor: true);
-
-        if (signInResult.Succeeded)
-            return Results.Redirect(GetReturnUrl(info));
-
-        // No external login record — look up by verified email (link-by-verified-email)
-        var email = info.Principal.FindFirstValue(ClaimTypes.Email);
-        if (email is null)
-            return Results.Redirect("//auth/login?error=no_email");
-
-        var user = await userManager.FindByEmailAsync(email);
-
-        if (user is null)
-        {
-            // Create a new account
-            user = new IdentityUser { UserName = email, Email = email, EmailConfirmed = true };
-            var createResult = await userManager.CreateAsync(user);
-            if (!createResult.Succeeded)
-                return Results.Redirect("//auth/login?error=account_creation_failed");
-        }
-
-        // Attach the external login to the account
-        var addResult = await userManager.AddLoginAsync(user, info);
-        if (!addResult.Succeeded)
-            return Results.Redirect("//auth/login?error=login_link_failed");
-
-        await signInManager.SignInAsync(user, isPersistent: true);
-        return Results.Redirect(GetReturnUrl(info));
-    }
-
-    private static string GetReturnUrl(ExternalLoginInfo info)
-    {
-        string? url = null;
-        info.AuthenticationProperties?.Items.TryGetValue("returnUrl", out url);
-        // Guard against open redirect — only allow relative paths
-        return !string.IsNullOrEmpty(url) && url.StartsWith('/') ? url : "/";
     }
 
     private static MeResponse ToMeResponse(IdentityUser user, string? displayName = null)

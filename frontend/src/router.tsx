@@ -10,6 +10,7 @@ import ChapterTestScreen from './pages/ChapterTestScreen/ChapterTestScreen'
 import Auth from './pages/Auth/Auth'
 import ResetPassword from './pages/Auth/ResetPassword'
 import Profile from './pages/Profile/Profile'
+import NotFound from './pages/NotFound/NotFound'
 
 export const router = createBrowserRouter([
   {
@@ -44,8 +45,12 @@ export const router = createBrowserRouter([
         children: [
           { index: true,                   element: <CourseHome /> },
           { path: 'sections/:sectionId',   element: <SectionView /> },
+          { path: '*',                     element: <NotFound /> },
         ],
       },
+
+      // ── Catch-all 404 ────────────────────────────────────────────────────
+      { path: '*', element: <NotFound /> },
     ],
   },
 ])
