@@ -18,7 +18,8 @@ public record CourseManifest(
     string Title,
     string Status,          // "published" | "planned"
     string Country,
-    IReadOnlyList<ChapterManifest> Chapters
+    IReadOnlyList<ChapterManifest> Chapters,
+    ChapterTestManifest? Exam   // Course-level final exam (always unlocked)
 );
 
 public record ChapterManifest(

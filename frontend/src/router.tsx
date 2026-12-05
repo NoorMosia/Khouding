@@ -37,6 +37,10 @@ export const router = createBrowserRouter([
         path: 'courses/:courseId/tests/:testId',
         element: <ChapterTestScreen />,
       },
+      {
+        path: 'courses/:courseId/exam',
+        element: <ChapterTestScreen />,
+      },
 
       // ── App zone: sidebar via AppLayout ──────────────────────────────────
       {

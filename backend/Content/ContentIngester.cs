@@ -70,6 +70,12 @@ public class ContentIngester
             .FirstOrDefault(t => t != null && t.Id == fullId);
     }
 
+    public ChapterTestManifest? GetExam(string courseId)
+    {
+        if (!_courses.TryGetValue(courseId, out var course)) return null;
+        return course.Exam;
+    }
+
     // ── Ingest ────────────────────────────────────────────────────────────
 
     public void IngestAll()
@@ -175,12 +181,25 @@ public class ContentIngester
             ));
         }
 
+        // Load course-level exam if it exists
+        ChapterTestManifest? exam = null;
+        var examDir = Path.Combine(courseDir, "exam");
+        if (Directory.Exists(examDir))
+        {
+            try { exam = IngestCourseExam(examDir, raw.Id!); }
+            catch (Exception ex)
+            {
+                _log.LogWarning(ex, "Skipping course exam at {Dir} (not fully authored yet)", examDir);
+            }
+        }
+
         return new CourseManifest(
             Id:       raw.Id!,
             Title:    raw.Title!,
             Status:   raw.Status!,
             Country:  raw.Country ?? "unknown",
-            Chapters: chapters.AsReadOnly()
+            Chapters: chapters.AsReadOnly(),
+            Exam:     exam
         );
     }
 
@@ -413,6 +432,72 @@ public class ContentIngester
             PoolIds:              (raw.Pool ?? []).ToList().AsReadOnly(),
             Pool:                 pool.AsReadOnly(),
             CheatsheetMarkdowns:  cheatsheets.AsReadOnly()
+        );
+    }
+
+    // ── Course exam ───────────────────────────────────────────────────────
+
+    private ChapterTestManifest IngestCourseExam(string examDir, string courseId)
+    {
+        var examYamlPath = Path.Combine(examDir, "exam.yaml");
+        Require(File.Exists(examYamlPath), examDir, "exam folder missing exam.yaml");
+
+        var raw = ReadYaml<TestYaml>(examYamlPath);
+        Require(raw.Id != null, examDir, "exam.yaml missing 'id'");
+
+        // Pool: each case study (cs01, cs02...) contains step-1, step-2, etc.
+        var poolDir = Path.Combine(examDir, "pool");
+        var pool = new List<ProblemManifest>();
+        if (Directory.Exists(poolDir))
+        {
+            foreach (var caseSlug in raw.Pool ?? [])
+            {
+                var caseDir = Path.Combine(poolDir, caseSlug);
+                if (!Directory.Exists(caseDir))
+                {
+                    _log.LogWarning("Exam pool references '{Slug}' but folder not found", caseSlug);
+                    continue;
+                }
+
+                // Each case study has step-1, step-2, ... step-5
+                var stepDirs = Directory.GetDirectories(caseDir, "step-*").OrderBy(d => d).ToList();
+                foreach (var stepDir in stepDirs)
+                {
+                    try
+                    {
+                        // The problem ID includes the case study: csharp-basics/9.E/cs01/step-1
+                        var stepSlug = Path.GetFileName(stepDir);
+                        var problemId = $"{raw.Id}/{caseSlug}/{stepSlug}";
+                        pool.Add(IngestProblem(stepDir, problemId, courseId));
+                    }
+                    catch (Exception ex)
+                    {
+                        _log.LogWarning(ex, "Skipping exam step {Dir} (not fully authored)", stepDir);
+                    }
+                }
+            }
+        }
+
+        // Scenario documents (shown during exam like cheatsheets)
+        var scenarioDir = Path.Combine(examDir, "scenario-doc");
+        var scenarios = new List<string>();
+        if (Directory.Exists(scenarioDir))
+        {
+            foreach (var f in Directory.GetFiles(scenarioDir, "*.md").OrderBy(f => f))
+                scenarios.Add(File.ReadAllText(f));
+        }
+
+        return new ChapterTestManifest(
+            Id:                   raw.Id!,
+            Kind:                 "course-exam",
+            Title:                raw.Title ?? "Course Exam",
+            Draw:                 raw.Draw,
+            LightAt:              raw.LightAt,
+            WindowHours:          raw.WindowHours,
+            Shuffle:              raw.Shuffle,
+            PoolIds:              (raw.Pool ?? []).ToList().AsReadOnly(),
+            Pool:                 pool.AsReadOnly(),
+            CheatsheetMarkdowns:  scenarios.AsReadOnly()
         );
     }
 

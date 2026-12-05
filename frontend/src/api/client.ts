@@ -177,12 +177,26 @@ export const chapterTestsApi = {
       `/api/courses/${courseId}/tests/${testId}${redraw ? '?redraw=true' : ''}`
     ),
 
+  getExam: (courseId: string, redraw = false) =>
+    apiFetch<ChapterTestData>(
+      `/api/courses/${courseId}/exam${redraw ? '?redraw=true' : ''}`
+    ),
+
   status: (courseId: string, testId: string) =>
     apiFetch<{ passed: boolean }>(`/api/courses/${courseId}/tests/${testId}/status`),
+
+  examStatus: (courseId: string) =>
+    apiFetch<{ passed: boolean }>(`/api/courses/${courseId}/exam/status`),
 
   complete: (courseId: string, testId: string, attemptId: string, solvedCount: number) =>
     apiPostJson<CompleteResult>(
       `/api/courses/${courseId}/tests/${testId}/complete`,
+      { attemptId, solvedCount }
+    ),
+
+  completeExam: (courseId: string, attemptId: string, solvedCount: number) =>
+    apiPostJson<CompleteResult>(
+      `/api/courses/${courseId}/exam/complete`,
       { attemptId, solvedCount }
     ),
 }

@@ -290,3 +290,285 @@
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: none; }
 }
+
+/* -- Scenario document (exam only) ----------------------------------------- */
+.scenarioBar {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--surface);
+}
+
+.scenarioBtn {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: all var(--t-fast) var(--ease);
+  width: 100%;
+}
+.scenarioBtn:hover { border-color: var(--accent); }
+.scenarioBtn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+.scenarioOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.scenarioPanel {
+  max-width: 700px;
+  width: 100%;
+  max-height: 80vh;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--menu-shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.scenarioHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.scenarioHeader h3 {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.scenarioClose {
+  font-size: 18px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all var(--t-fast) var(--ease);
+}
+.scenarioClose:hover { background: var(--surface); color: var(--text); }
+
+.scenarioContent {
+  overflow-y: auto;
+  padding: 18px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.scenarioContent h1 { font-size: 18px; margin-bottom: 12px; }
+.scenarioContent h2 { font-size: 15px; margin: 16px 0 8px; }
+.scenarioContent p { margin-bottom: 10px; }
+.scenarioContent pre { background: var(--surface); padding: 12px; border-radius: 6px; overflow-x: auto; }
+.scenarioContent code { font-family: var(--font-mono); font-size: 12px; }
+
+/* -- Case studies (exam only) ---------------------------------------------- */
+.caseStudies {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.caseStudy {
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 10px;
+  background: var(--bg);
+}
+
+.caseHeader {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 8px;
+}
+
+.steps {
+  display: flex;
+  gap: 6px;
+}
+
+.stepChip {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--t-fast) var(--ease);
+  display: grid;
+  place-items: center;
+}
+.stepChip:hover { border-color: var(--accent); }
+.stepChip.current { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.stepChip.solved { background: var(--success-bg); border-color: var(--success-bd); color: var(--success); }
+.stepChip.attempted { background: var(--surface); border-color: var(--border); }
+
+/* -- Tabs ------------------------------------------------------------------ */
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.tab {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--t-fast) var(--ease);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tab:hover { background: var(--bg); color: var(--text); }
+.tab.active { background: var(--bg); color: var(--text); font-weight: 600; }
+
+.tabBadge {
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.tabHint {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-faint);
+}
+
+/* -- Scenario document (exam only) ----------------------------------------- */
+.scenarioWrapper {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--bg);
+}
+
+.scenarioContent {
+  padding: 24px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  max-width: 800px;
+}
+
+.scenarioContent h1 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  letter-spacing: -.01em;
+}
+
+.scenarioContent h2 {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 20px 0 10px;
+  letter-spacing: -.01em;
+}
+
+.scenarioContent p { margin-bottom: 12px; color: var(--text-muted); }
+.scenarioContent ul { margin: 12px 0 12px 20px; }
+.scenarioContent li { margin-bottom: 6px; }
+
+.scenarioContent pre {
+  background: var(--surface);
+  padding: 14px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 12px 0;
+  border: 1px solid var(--border-soft);
+}
+
+.scenarioContent code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--surface);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.scenarioContent pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* -- Case studies (exam only) ---------------------------------------------- */
+.caseStudies {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.caseStudy {
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 10px;
+  background: var(--bg);
+}
+
+.caseHeader {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 8px;
+}
+
+.steps {
+  display: flex;
+  gap: 6px;
+}
+
+.stepChip {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--t-fast) var(--ease);
+  display: grid;
+  place-items: center;
+}
+.stepChip:hover { border-color: var(--accent); }
+.stepChip.current { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.stepChip.solved { background: var(--success-bg); border-color: var(--success-bd); color: var(--success); }
+.stepChip.attempted { background: var(--surface); border-color: var(--border); }

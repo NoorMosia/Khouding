@@ -1,0 +1,26 @@
+# C# Basics — Final Course Exam
+# A course-level certification exam. Same mechanic as chapter tests but with
+# case studies (multi-step problems with scenario documents).
+# ALWAYS UNLOCKED for development/testing.
+
+id: csharp-basics/9.E
+kind: course-exam
+title: "C# Basics — Final Exam"
+
+draw: 3             # case studies per attempt (3 of 9)
+light_at: 3         # must pass all 3 (100% required for certification)
+window_hours: 48    # time per attempt
+shuffle: true
+
+# Pool: 9 case studies, each with 5 steps
+# Each case study has a scenario document in scenario-doc/
+pool:
+  - cs01
+  - cs02
+  - cs03
+  - cs04
+  - cs05
+  - cs06
+  - cs07
+  - cs08
+  - cs09

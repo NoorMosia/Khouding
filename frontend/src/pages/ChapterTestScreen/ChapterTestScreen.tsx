@@ -15,7 +15,7 @@ const MonacoEditor = lazy(() => import('@monaco-editor/react'))
 type ChipState = 'unsolved' | 'attempted' | 'solved' | 'current'
 
 export default function ChapterTestScreen() {
-  const { courseId, testId } = useParams<{ courseId: string; testId: string }>()
+  const { courseId, testId } = useParams<{ courseId: string; testId?: string }>()
   const { theme }  = useTheme()
 
   const [testData, setTestData]       = useState<ChapterTestData | null>(null)
@@ -27,12 +27,20 @@ export default function ChapterTestScreen() {
   const [stdinValues, setStdinValues] = useState<string[]>([''])
   const [result, setResultState]      = useState<CompleteResult | null>(null)
   const [finishing, setFinishing]     = useState(false)
+  const [activeTab, setActiveTab]     = useState<'starter' | 'scenario'>('starter')
+
+  const isExam = !testId  // If no testId, we're on the exam route
 
   // Load the test attempt on mount
   useEffect(() => {
-    if (!courseId || !testId) return
+    if (!courseId) return
     setLoading(true)
-    chapterTestsApi.get(courseId, testId)
+    
+    const fetchData = isExam 
+      ? chapterTestsApi.getExam(courseId)
+      : chapterTestsApi.get(courseId, testId!)
+
+    fetchData
       .then(data => {
         setTestData(data)
         setChipStates(data.problems.map((_, i) => i === 0 ? 'current' : 'unsolved'))
@@ -44,7 +52,7 @@ export default function ChapterTestScreen() {
         setError(err instanceof NotFoundError ? 'Test not found.' : 'Failed to load test.')
         setLoading(false)
       })
-  }, [courseId, testId])
+  }, [courseId, testId, isExam])
 
   const currentProblem: ApiProblem | null = testData?.problems[currentIdx] ?? null
 
@@ -110,11 +118,13 @@ export default function ChapterTestScreen() {
   }
 
   async function handleFinish() {
-    if (!testData || !courseId || !testId || finishing) return
+    if (!testData || !courseId || finishing) return
     setFinishing(true)
     const solvedCount = chipStates.filter(s => s === 'solved').length
     try {
-      const res = await chapterTestsApi.complete(courseId, testId, testData.attemptId, solvedCount)
+      const res = isExam
+        ? await chapterTestsApi.completeExam(courseId, testData.attemptId, solvedCount)
+        : await chapterTestsApi.complete(courseId, testId!, testData.attemptId, solvedCount)
       setResultState(res)
     } catch {
       setResultState({ passed: false, solvedCount, lightAt: testData.lightAt })
@@ -124,11 +134,13 @@ export default function ChapterTestScreen() {
   }
 
   async function handleRedraw() {
-    if (!courseId || !testId) return
+    if (!courseId) return
     setLoading(true)
     setResultState(null)
     try {
-      const data = await chapterTestsApi.get(courseId, testId, true)
+      const data = isExam
+        ? await chapterTestsApi.getExam(courseId, true)
+        : await chapterTestsApi.get(courseId, testId!, true)
       setTestData(data)
       setChipStates(data.problems.map((_, i) => i === 0 ? 'current' : 'unsolved'))
       setCurrentIdx(0)
@@ -146,6 +158,23 @@ export default function ChapterTestScreen() {
   const solvedCount   = chipStates.filter(s => s === 'solved').length
   const allAttempted  = testData ? chipStates.every(s => s !== 'unsolved') : false
   const starterFile   = currentProblem?.starterFiles?.csharp?.[0]?.path ?? 'starter.cs'
+
+  // For exam: group problems by case study (cs01/step-1, cs01/step-2, etc.)
+  const caseStudies = isExam && testData ? (() => {
+    const groups: { caseId: string; steps: { idx: number; state: ChipState }[] }[] = []
+    testData.problems.forEach((p, idx) => {
+      // Problem ID format: csharp-basics/9.E/cs01/step-1
+      const parts = p.id.split('/')
+      const caseId = parts[2] ?? `case-${Math.floor(idx / 5) + 1}`
+      let group = groups.find(g => g.caseId === caseId)
+      if (!group) {
+        group = { caseId, steps: [] }
+        groups.push(group)
+      }
+      group.steps.push({ idx, state: chipStates[idx] })
+    })
+    return groups
+  })() : null
 
   if (loading) return (
     <div className={s.screen}>
@@ -208,7 +237,7 @@ export default function ChapterTestScreen() {
         {/* Problem panel */}
         <div className={s.problemPanel}>
           <div className={s.panelHead}>
-            <span className={s.panelTag}>Chapter Test</span>
+            <span className={s.panelTag}>{isExam ? 'Final Exam' : 'Chapter Test'}</span>
             <Link to={`/courses/${courseId}`} className={s.backLink} aria-label="Back to map">
               ← map
             </Link>
@@ -233,19 +262,43 @@ export default function ChapterTestScreen() {
               </span>
             </div>
 
-            <div className={s.chips} role="list">
-              {chipStates.map((state, i) => (
-                <button
-                  key={i}
-                  className={`${s.chip} ${i === currentIdx ? s.current : ''} ${state === 'solved' ? s.solved : ''} ${state === 'attempted' ? s.attempted : ''}`}
-                  onClick={() => navigateToProblem(i)}
-                  aria-label={`Problem ${i + 1}, ${state}`}
-                  aria-current={i === currentIdx}
-                >
-                  {i + 1}
-                </button>
-              ))}
-            </div>
+            {/* Exam: show case studies with numbered steps */}
+            {isExam && caseStudies ? (
+              <div className={s.caseStudies}>
+                {caseStudies.map((cs, csIdx) => (
+                  <div key={cs.caseId} className={s.caseStudy}>
+                    <div className={s.caseHeader}>Case Study {csIdx + 1}</div>
+                    <div className={s.steps}>
+                      {cs.steps.map(({ idx, state }, stepNum) => (
+                        <button
+                          key={idx}
+                          className={`${s.stepChip} ${idx === currentIdx ? s.current : ''} ${state === 'solved' ? s.solved : ''} ${state === 'attempted' ? s.attempted : ''}`}
+                          onClick={() => navigateToProblem(idx)}
+                          aria-label={`Step ${stepNum + 1}, ${state}`}
+                        >
+                          {stepNum + 1}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              /* Chapter test: regular chips */
+              <div className={s.chips} role="list">
+                {chipStates.map((state, i) => (
+                  <button
+                    key={i}
+                    className={`${s.chip} ${i === currentIdx ? s.current : ''} ${state === 'solved' ? s.solved : ''} ${state === 'attempted' ? s.attempted : ''}`}
+                    onClick={() => navigateToProblem(i)}
+                    aria-label={`Problem ${i + 1}, ${state}`}
+                    aria-current={i === currentIdx}
+                  >
+                    {i + 1}
+                  </button>
+                ))}
+              </div>
+            )}
 
             <div className={s.railMeta}>
               <span>Need {testData.lightAt} of {testData.draw} to pass</span>
@@ -281,11 +334,25 @@ export default function ChapterTestScreen() {
         {/* Editor column */}
         <div className={s.editorCol}>
           <div className={s.tabs}>
-            <span className={s.tab}>{starterFile}</span>
+            <button
+              className={`${s.tab} ${activeTab === 'starter' ? s.active : ''}`}
+              onClick={() => setActiveTab('starter')}
+            >
+              {starterFile}
+            </button>
+            {isExam && testData?.cheatsheetMarkdowns && testData.cheatsheetMarkdowns.length > 0 && (
+              <button
+                className={`${s.tab} ${activeTab === 'scenario' ? s.active : ''}`}
+                onClick={() => setActiveTab('scenario')}
+              >
+                scenario.md
+                <span className={s.tabBadge}>reference</span>
+              </button>
+            )}
             <span className={s.tabHint}>no autocomplete · syntax highlight only</span>
           </div>
 
-          <div className={s.monacoWrapper}>
+          <div className={s.monacoWrapper} style={{ display: activeTab === 'starter' ? 'block' : 'none' }}>
             <Suspense fallback={<div className={s.monacoLoader}>loading editor…</div>}>
               <MonacoEditor
                 height="100%"
@@ -323,6 +390,17 @@ export default function ChapterTestScreen() {
               />
             </Suspense>
           </div>
+
+          {/* Scenario document panel (exam only) */}
+          {isExam && activeTab === 'scenario' && testData?.cheatsheetMarkdowns && (
+            <div className={s.scenarioWrapper}>
+              <div className={s.scenarioContent}>
+                {testData.cheatsheetMarkdowns.map((md, idx) => (
+                  <div key={idx} dangerouslySetInnerHTML={{ __html: md }} />
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className={s.toolbar}>
             <button className="btn" onClick={handleRun} disabled={isRunning}>Run</button>

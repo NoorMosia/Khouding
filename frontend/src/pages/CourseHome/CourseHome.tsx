@@ -12,9 +12,7 @@ export default function CourseHome() {
   if (error || !course) return <div className={s.page}><Placeholder text="course not found" /></div>
 
   const totalChapters = course.chapters.filter(ch => !ch.isLocked).length
-  const allLit = import.meta.env.DEV
-    ? true
-    : passedChapters.size >= totalChapters && totalChapters > 0
+  const allLit = true  // Always unlocked for development
   const examRoute = `/courses/${course.id}/exam`
 
   return (

@@ -131,6 +131,128 @@ public static class ChapterTestEndpoints
 
             return Results.Ok(new { passed });
         });
+
+        // GET /api/courses/{courseId}/exam
+        // Returns the course exam (always unlocked for development).
+        // Same mechanic as chapter tests but at course level.
+        app.MapGet("/api/courses/{courseId}/exam", async (
+            string courseId,
+            bool? redraw,
+            ClaimsPrincipal principal,
+            ContentIngester ing,
+            AppDbContext db) =>
+        {
+            var userId = GetUserId(principal);
+            if (userId is null) return Results.Unauthorized();
+
+            var manifest = ing.GetExam(courseId);
+            if (manifest is null) return Results.NotFound();
+
+            var fullTestId = manifest.Id;
+
+            var latestAttempt = await db.ChapterTestAttempts
+                .Where(a => a.UserId == userId && a.TestId == fullTestId)
+                .OrderByDescending(a => a.StartedAt)
+                .FirstOrDefaultAsync();
+
+            bool needNewAttempt = latestAttempt is null
+                || (redraw == true && latestAttempt.Passed == false);
+
+            ChapterTestAttempt attempt;
+            if (needNewAttempt)
+            {
+                var poolIds = manifest.Pool.Select(p => p.Id).ToArray();
+                Random.Shared.Shuffle(poolIds);
+                var drawn = poolIds.Take(manifest.Draw).ToArray();
+
+                attempt = new ChapterTestAttempt
+                {
+                    UserId          = userId,
+                    TestId          = fullTestId,
+                    CourseId        = courseId,
+                    DrawnProblemIds = string.Join(",", drawn),
+                };
+                db.ChapterTestAttempts.Add(attempt);
+                await db.SaveChangesAsync();
+            }
+            else
+            {
+                attempt = latestAttempt!;
+            }
+
+            var drawnIds = attempt.DrawnProblemIds
+                .Split(',', StringSplitOptions.RemoveEmptyEntries);
+
+            var poolById = manifest.Pool.ToDictionary(p => p.Id);
+            var problems = drawnIds
+                .Where(id => poolById.ContainsKey(id))
+                .Select(id => poolById[id])
+                .ToList();
+
+            return Results.Ok(new
+            {
+                testId              = fullTestId,
+                title               = manifest.Title,
+                kind                = manifest.Kind,
+                draw                = manifest.Draw,
+                lightAt             = manifest.LightAt,
+                attemptId           = attempt.Id,
+                problems,
+                cheatsheetMarkdowns = manifest.CheatsheetMarkdowns,
+            });
+        });
+
+        // POST /api/courses/{courseId}/exam/complete
+        // Body: { attemptId, solvedCount }
+        app.MapPost("/api/courses/{courseId}/exam/complete", async (
+            string courseId,
+            CompleteAttemptRequest req,
+            ClaimsPrincipal principal,
+            ContentIngester ing,
+            AppDbContext db) =>
+        {
+            var userId = GetUserId(principal);
+            if (userId is null) return Results.Unauthorized();
+
+            var manifest = ing.GetExam(courseId);
+            if (manifest is null) return Results.NotFound();
+
+            var attempt = await db.ChapterTestAttempts
+                .FirstOrDefaultAsync(a => a.Id == req.AttemptId && a.UserId == userId);
+
+            if (attempt is null) return Results.NotFound();
+
+            attempt.CompletedAt = DateTimeOffset.UtcNow;
+            attempt.Passed      = req.SolvedCount >= manifest.LightAt;
+            await db.SaveChangesAsync();
+
+            return Results.Ok(new
+            {
+                passed      = attempt.Passed,
+                solvedCount = req.SolvedCount,
+                lightAt     = manifest.LightAt,
+            });
+        });
+
+        // GET /api/courses/{courseId}/exam/status
+        // Returns whether the user has ever passed the exam.
+        app.MapGet("/api/courses/{courseId}/exam/status", async (
+            string courseId,
+            ClaimsPrincipal principal,
+            ContentIngester ing,
+            AppDbContext db) =>
+        {
+            var userId = GetUserId(principal);
+            if (userId is null) return Results.Unauthorized();
+
+            var manifest = ing.GetExam(courseId);
+            if (manifest is null) return Results.NotFound();
+
+            var passed = await db.ChapterTestAttempts
+                .AnyAsync(a => a.UserId == userId && a.TestId == manifest.Id && a.Passed == true);
+
+            return Results.Ok(new { passed });
+        });
     }
 
     // ── Helpers ───────────────────────────────────────────────────────────
