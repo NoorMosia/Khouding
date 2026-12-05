@@ -10,7 +10,7 @@ export default function Footer() {
             khoud<span className={s.cursor} aria-hidden="true" />ng
           </Link>
           <p className={s.tagline}>
-            Master programming with interactive courses designed for real-world success.
+            Learn to code like its 2016
           </p>
         </div>
 

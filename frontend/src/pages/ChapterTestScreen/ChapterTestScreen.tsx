@@ -1,13 +1,17 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, useParams } from 'react-router-dom'
 import type * as MonacoType from 'monaco-editor'
 import OutputPane from '../../components/OutputPane/OutputPane'
 import StdinFields, { stdinToValues, valuesToStdin } from '../../components/StdinFields/StdinFields'
 import { useSubmission } from '../../hooks/useSubmission'
 import { useTheme } from '../../context/ThemeContext'
+import { useAuth } from '../../context/AuthContext'
 import { chapterTestsApi, NotFoundError } from '../../api/client'
 import type { ChapterTestData, CompleteResult } from '../../api/client'
 import type { ApiProblem } from '../../api/types'
+import CertComplete from '../../components/CertComplete/CertComplete'
+import { downloadElementAsImage } from '../../utils/downloadImage'
 import s from './ChapterTestScreen.module.css'
 
 const MonacoEditor = lazy(() => import('@monaco-editor/react'))
@@ -17,6 +21,7 @@ type ChipState = 'unsolved' | 'attempted' | 'solved' | 'current'
 export default function ChapterTestScreen() {
   const { courseId, testId } = useParams<{ courseId: string; testId?: string }>()
   const { theme }  = useTheme()
+  const { user } = useAuth()
 
   const [testData, setTestData]       = useState<ChapterTestData | null>(null)
   const [loading, setLoading]         = useState(true)
@@ -28,8 +33,10 @@ export default function ChapterTestScreen() {
   const [result, setResultState]      = useState<CompleteResult | null>(null)
   const [finishing, setFinishing]     = useState(false)
   const [activeTab, setActiveTab]     = useState<'starter' | 'scenario'>('starter')
+  const [downloading, setDownloading] = useState(false)
 
   const isExam = !testId  // If no testId, we're on the exam route
+  const certRef = useRef<HTMLDivElement>(null)
 
   // Load the test attempt on mount
   useEffect(() => {
@@ -154,6 +161,19 @@ export default function ChapterTestScreen() {
     }
   }
 
+  async function handleDownloadCertificate() {
+    if (!certRef.current || !user || !courseId) return
+    setDownloading(true)
+    try {
+      await downloadElementAsImage(
+        certRef.current,
+        `khouding-${courseId}-complete.png`
+      )
+    } finally {
+      setDownloading(false)
+    }
+  }
+
   const isRunning     = subResult.status === 'pending' || subResult.status === 'running'
   const solvedCount   = chipStates.filter(s => s === 'solved').length
   const allAttempted  = testData ? chipStates.every(s => s !== 'unsolved') : false
@@ -195,15 +215,48 @@ export default function ChapterTestScreen() {
         <div className={s.screen}>
           <div className={s.resultOverlay}>
             <div className={`${s.resultCard} ${s.passed}`}>
-              <div className={s.resultTitle}>✓ Chapter unlocked</div>
+              <div className={s.resultTitle}>
+                {isExam ? '✓ Course complete' : '✓ Chapter unlocked'}
+              </div>
               <div className={s.resultScore}>
                 {result.solvedCount} of {testData.draw} solved · need {result.lightAt} to pass
               </div>
-              <Link to={`/courses/${courseId}?unlocked=${testId?.split('.')[0]}`} className="btn btn--primary">
-                See it on the map →
-              </Link>
+              {isExam ? (
+                <div className={s.resultActions}>
+                  {user && (
+                    <button
+                      className="btn btn--primary"
+                      onClick={handleDownloadCertificate}
+                      disabled={downloading}
+                    >
+                      {downloading ? 'Generating…' : '↓ Download certificate'}
+                    </button>
+                  )}
+                  <Link to={`/courses/${courseId}`} className="btn">
+                    Back to map
+                  </Link>
+                </div>
+              ) : (
+                <Link to={`/courses/${courseId}?unlocked=${testId?.split('.')[0]}`} className="btn btn--primary">
+                  See it on the map →
+                </Link>
+              )}
             </div>
           </div>
+
+          {/* Hidden cert for exam */}
+          {isExam && user && createPortal(
+            <div style={{ position: 'fixed', top: '-9999px', left: '-9999px', zIndex: -1 }}>
+              <div ref={certRef}>
+                <CertComplete
+                  courseTitle="C# Basics"
+                  studentName={user.displayName ?? 'Student'}
+                  date={new Date().toISOString()}
+                />
+              </div>
+            </div>,
+            document.body
+          )}
         </div>
       )
     }
