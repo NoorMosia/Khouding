@@ -49,8 +49,6 @@ export default function Nav() {
         {/* Centre nav links */}
         <div className={s.links}>
           <Link to="/courses" className={s.navLink}>Courses</Link>
-          <Link to="/courses" className={s.navLink}>Categories</Link>
-          <Link to="/#why" className={s.navLink}>Why Us</Link>
         </div>
 
         {/* Right side */}

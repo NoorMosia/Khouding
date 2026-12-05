@@ -118,29 +118,29 @@ export default function Landing() {
         <div className={s.heroOverlay} />
         <div className={s.heroContent}>
           <h1 className={s.heroSlogan}>
-            Learn to Code,<br />Build Your Future
+            Learn to Code,<br />Like its 2016
           </h1>
           <p className={s.heroSub}>
-            Master programming from basics to advanced topics with interactive
-            lessons, real-world projects, and a grading system that tells the truth.
+            Master programming from basics to advanced topics with carefully crafted 
+            lessons, and lots of exercises to help drill in the concepts.
           </p>
           <div className={s.heroCta}>
             <Link to="/courses" className={s.ctaPrimary}>Explore Courses</Link>
             <Link to={user ? '/courses/csharp-basics' : '/auth/register'} className={s.ctaSecondary}>
-              {user ? 'Continue learning' : 'Start free trial'}
+              {user ? 'Continue learning' : 'Start a course'}
             </Link>
           </div>
 
           {/* Stats row */}
           <div className={s.stats}>
             <div className={s.stat}>
-              <span className={s.statNum}>9</span>
-              <span className={s.statLabel}>Chapters</span>
+              <span className={s.statNum}>1</span>
+              <span className={s.statLabel}>Course</span>
             </div>
             <div className={s.statDivider} />
             <div className={s.stat}>
-              <span className={s.statNum}>47</span>
-              <span className={s.statLabel}>Sections</span>
+              <span className={s.statNum}>1</span>
+              <span className={s.statLabel}>Language</span>
             </div>
             <div className={s.statDivider} />
             <div className={s.stat}>
@@ -165,7 +165,6 @@ export default function Landing() {
                 <p className={s.categoryDesc}>{cat.desc}</p>
                 <div className={s.categoryMeta}>
                   <span>{cat.courses} courses</span>
-                  <span>{cat.hours}+ hours</span>
                 </div>
               </Link>
             ))}
