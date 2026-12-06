@@ -44,14 +44,22 @@ public class GradingService(ExecutionClient execution)
         var results  = new List<CaseResult>();
         int caseCount = problem.Cases.Count;
 
+        Console.WriteLine($"[Grading] Starting submit with {caseCount} test cases");  // DEBUG
+
         for (int i = 0; i < caseCount; i++)
         {
             var tc     = problem.Cases[i];
+            Console.WriteLine($"[Grading] Running case {i + 1}/{caseCount}");  // DEBUG
+            
             var result = await execution.RunAsync(language, files, tc.Stdin);
+            
+            Console.WriteLine($"[Grading] Case {i + 1} result: status={result.Status}, stdout={result.Stdout?.Length ?? 0} chars");  // DEBUG
 
-            // Non-accepted from Judge0 (compile error, TLE, runtime error)
-            if (result.Status != "accepted")
+            // Non-accepted from executor (compile error, TLE, runtime error)
+            // Note: Judge0 returns "accepted", OnlineCompiler returns "success"
+            if (result.Status != "accepted" && result.Status != "success")
             {
+                Console.WriteLine($"[Grading] Case {i + 1} not accepted: {result.Status}");  // DEBUG
                 results.Add(new CaseResult(i, false, result.TimeMs));
 
                 var failStatus = result.Status == "compile_error"
@@ -107,6 +115,7 @@ public class GradingService(ExecutionClient execution)
     private static string MapStatus(string adapterStatus) => adapterStatus switch
     {
         "accepted"      => "passed",
+        "success"       => "passed",        // OnlineCompiler returns "success"
         "compile_error" => "compile_error",
         "time_limit"    => "error",
         _               => "error",

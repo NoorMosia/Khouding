@@ -67,17 +67,20 @@ export function useSubmission() {
           const poll = await fetch(`/api/submissions/${id}`)
           if (!poll.ok) return
           const data = (await poll.json()) as SubmissionResult
+          console.log('[Submission]', data)  // DEBUG
 
           const terminal: SubmissionStatus[] = [
             'passed', 'failed', 'compile_error', 'timeout', 'error',
           ]
           if (terminal.includes(data.status)) {
             clearPoll()
+            console.log('[Submission] Terminal status:', data.status, data)  // DEBUG
             setResult(data)
           } else {
             setResult(r => ({ ...r, status: data.status }))
           }
-        } catch {
+        } catch (e) {
+          console.error('[Submission] Poll error:', e)  // DEBUG
           // transient network error — keep polling
         }
       }, POLL_INTERVAL_MS)

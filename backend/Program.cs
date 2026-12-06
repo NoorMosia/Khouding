@@ -136,10 +136,14 @@ builder.Services.AddSingleton<ContentIngester>();
 var executionBaseUrl = builder.Configuration["ExecutionService:BaseUrl"]
     ?? "http://localhost:5051";
 
-builder.Services.AddHttpClient<ExecutionClient>(client =>
+builder.Services.AddScoped<ExecutionClient>(provider =>
 {
-    client.BaseAddress = new Uri(executionBaseUrl);
-    client.Timeout     = TimeSpan.FromSeconds(30);
+    var config = provider.GetRequiredService<IConfiguration>();
+    var httpFactory = provider.GetRequiredService<IHttpClientFactory>();
+    var http = httpFactory.CreateClient();
+    http.BaseAddress = new Uri(executionBaseUrl);
+    http.Timeout = TimeSpan.FromSeconds(30);
+    return new ExecutionClient(http, config);
 });
 builder.Services.AddScoped<GradingService>();
 
@@ -324,8 +328,20 @@ app.MapPost("/api/submissions", async (SubmissionRequest req, ContentIngester in
 
 app.MapGet("/api/submissions/{id}", (string id) =>
 {
-    if (!submissions.TryGetValue(id, out var record)) return Results.NotFound();
-    if (record.Result is not null) return Results.Ok(record.Result);
+    Console.WriteLine($"[API] GET /api/submissions/{id}");  // DEBUG
+    if (!submissions.TryGetValue(id, out var record)) 
+    {
+        Console.WriteLine($"[API] Not found: {id}");  // DEBUG
+        return Results.NotFound();
+    }
+    
+    if (record.Result is not null) 
+    {
+        Console.WriteLine($"[API] Returning result: status={record.Result.Status}");  // DEBUG
+        return Results.Ok(record.Result);
+    }
+    
+    Console.WriteLine($"[API] Returning status only: {record.Status}");  // DEBUG
     return Results.Ok(new { id, status = record.Status });
 })
 .WithName("GetSubmission");
