@@ -92,8 +92,8 @@ export default function ChapterTestScreen() {
     if (!testData) return
     setCurrentIdx(idx)
     setChipStates(prev => prev.map((st, i) => {
-      if (i === idx) return st === 'solved' ? 'solved' : 'current'
-      if (i === currentIdx && st === 'current') return 'unsolved'
+      if (i === idx) return st === 'solved' ? 'solved' : st === 'attempted' ? 'attempted' : 'current'
+      if (i === currentIdx) return st === 'solved' ? 'solved' : st === 'attempted' ? 'attempted' : 'unsolved'
       return st
     }))
     reset()

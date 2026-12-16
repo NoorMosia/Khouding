@@ -13,7 +13,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
     const stored = localStorage.getItem('khouding-theme')
     if (stored === 'light' || stored === 'dark') return stored
-    return 'dark' // dark is the default
+    return 'light' // light is the default
   })
 
   useEffect(() => {

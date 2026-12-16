@@ -155,6 +155,23 @@ if (app.Environment.IsDevelopment())
     app.UseCors("LocalDev");
 }
 
+// ── Static files + SPA routing ─────────────────────────────────────────────────
+app.UseDefaultFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx =>
+    {
+        // Cache assets (CSS, JS) with long expiry
+        if (ctx.File.Name.EndsWith(".css") || ctx.File.Name.EndsWith(".js"))
+        {
+            ctx.Context.Response.Headers["Cache-Control"] = "public, max-age=31536000, immutable";
+        }
+    }
+});
+
+// SPA fallback: unmapped routes serve index.html so React Router handles them
+// MOVED TO END - must be after all API routes are mapped
+
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -239,19 +256,75 @@ app.MapChapterTestEndpoints();
 
 var submissions = new ConcurrentDictionary<string, SubmissionRecord>();
 
-app.MapPost("/api/submissions", async (SubmissionRequest req, ContentIngester ing, GradingService grading, AppDbContext db, HttpContext ctx) =>
+app.MapPost("/api/submissions", async (HttpContext ctx, IServiceProvider services) =>
 {
+    // Read and log the raw body for debugging
+    ctx.Request.EnableBuffering();
+    using var reader = new System.IO.StreamReader(ctx.Request.Body);
+    var body = await reader.ReadToEndAsync();
+    ctx.Request.Body.Position = 0;
+    
+    Console.WriteLine($"[Submission] Raw body: {body}");
+    
+    // Now deserialize
+    SubmissionRequest? req = null;
+    try
+    {
+        var options = new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase };
+        req = System.Text.Json.JsonSerializer.Deserialize<SubmissionRequest>(body, options);
+        Console.WriteLine($"[Submission] Deserialized: kind={req?.Kind}, files count={req?.Files?.Length}");
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"[Submission] Deserialization failed: {ex.Message}");
+        return Results.BadRequest(new { error = $"Failed to deserialize request: {ex.Message}" });
+    }
+    
+    if (req == null)
+        return Results.BadRequest(new { error = "Request body is empty" });
+    
+    var ing = services.GetRequiredService<ContentIngester>();
+    var grading = services.GetRequiredService<GradingService>();
+    var db = services.GetRequiredService<AppDbContext>();
+    
     // Resolve the problem from the manifest
     ProblemManifest? problem = null;
     if (req.ProblemId is not null && req.CourseId is not null && req.SectionId is not null)
     {
         var sectionSlug = req.SectionId.Contains('/') ? req.SectionId.Split('/').Last() : req.SectionId;
         var problemSlug = req.ProblemId.Contains('/')  ? req.ProblemId.Split('/').Last()  : req.ProblemId;
+        Console.WriteLine($"[Submission] Looking up problem: courseId={req.CourseId}, sectionSlug={sectionSlug}, problemSlug={problemSlug}");
+        
+        // Try regular section problem first
         problem = ing.GetProblem(req.CourseId, sectionSlug, problemSlug);
+        
+        // If not found, try chapter test pool (for section IDs like "1.T", "2.T", etc.)
+        if (problem == null && sectionSlug.EndsWith(".T"))
+        {
+            Console.WriteLine($"[Submission] Not found in section, trying chapter test pool");
+            problem = ing.GetChapterTestProblem(req.CourseId, sectionSlug, problemSlug);
+        }
+        
+        // If still not found, try exam pool (for exam problems)
+        if (problem == null && req.SectionId.Contains("/9.E"))
+        {
+            Console.WriteLine($"[Submission] Not found in section, trying exam pool");
+            var exam = ing.GetExam(req.CourseId);
+            if (exam != null)
+            {
+                var targetId = problemSlug.Contains('/') ? problemSlug : $"{req.CourseId}/9.E/{problemSlug}";
+                problem = exam.Pool.FirstOrDefault(p => p.Id == targetId);
+            }
+        }
+        
+        Console.WriteLine($"[Submission] Problem lookup result: {(problem == null ? "NOT FOUND" : "FOUND")}");
     }
 
     if (problem is null)
+    {
+        Console.WriteLine($"[Submission] ERROR: Problem not found. ProblemId={req.ProblemId}, CourseId={req.CourseId}, SectionId={req.SectionId}");
         return Results.BadRequest(new { error = "Problem not found in manifest." });
+    }
 
     var id     = Guid.NewGuid().ToString("N")[..12];
     var record = new SubmissionRecord(id, req.Kind, "running", req);
@@ -285,6 +358,8 @@ app.MapPost("/api/submissions", async (SubmissionRequest req, ContentIngester in
             );
 
             submissions[id] = record with { Status = result.Status, Result = result };
+
+            Console.WriteLine($"[Submission] Result recorded: id={id}, status={result.Status}");
 
             // Persist to database when user is authenticated
             if (userId is not null && req.CourseId is not null && req.SectionId is not null && req.ProblemId is not null)
@@ -345,6 +420,9 @@ app.MapGet("/api/submissions/{id}", (string id) =>
     return Results.Ok(new { id, status = record.Status });
 })
 .WithName("GetSubmission");
+
+// ── SPA fallback: must be LAST so API routes take precedence ──────────────────
+app.MapFallbackToFile("index.html");
 
 app.Run();
 

@@ -94,12 +94,20 @@ public static class ChapterTestEndpoints
             if (userId is null) return Results.Unauthorized();
 
             var manifest = ing.GetChapterTest(courseId, testId);
-            if (manifest is null) return Results.NotFound();
+            if (manifest is null)
+                return Results.BadRequest(new { error = $"Chapter test not found: {courseId}/{testId}" });
+
+            if (req.AttemptId is null || req.AttemptId.Length == 0)
+                return Results.BadRequest(new { error = "attemptId is required and cannot be empty" });
+
+            if (!Guid.TryParse(req.AttemptId, out var attemptId))
+                return Results.BadRequest(new { error = $"Invalid attemptId format: '{req.AttemptId}'" });
 
             var attempt = await db.ChapterTestAttempts
-                .FirstOrDefaultAsync(a => a.Id == req.AttemptId && a.UserId == userId);
+                .FirstOrDefaultAsync(a => a.Id == attemptId && a.UserId == userId);
 
-            if (attempt is null) return Results.NotFound();
+            if (attempt is null) 
+                return Results.BadRequest(new { error = $"Attempt not found: {attemptId} for user {userId}" });
 
             attempt.CompletedAt = DateTimeOffset.UtcNow;
             attempt.Passed      = req.SolvedCount >= manifest.LightAt;
@@ -215,12 +223,20 @@ public static class ChapterTestEndpoints
             if (userId is null) return Results.Unauthorized();
 
             var manifest = ing.GetExam(courseId);
-            if (manifest is null) return Results.NotFound();
+            if (manifest is null)
+                return Results.BadRequest(new { error = $"Exam not found: {courseId}" });
+
+            if (req.AttemptId is null || req.AttemptId.Length == 0)
+                return Results.BadRequest(new { error = "attemptId is required and cannot be empty" });
+
+            if (!Guid.TryParse(req.AttemptId, out var attemptId))
+                return Results.BadRequest(new { error = $"Invalid attemptId format: '{req.AttemptId}'" });
 
             var attempt = await db.ChapterTestAttempts
-                .FirstOrDefaultAsync(a => a.Id == req.AttemptId && a.UserId == userId);
+                .FirstOrDefaultAsync(a => a.Id == attemptId && a.UserId == userId);
 
-            if (attempt is null) return Results.NotFound();
+            if (attempt is null) 
+                return Results.BadRequest(new { error = $"Attempt not found: {attemptId} for user {userId}" });
 
             attempt.CompletedAt = DateTimeOffset.UtcNow;
             attempt.Passed      = req.SolvedCount >= manifest.LightAt;
@@ -265,4 +281,4 @@ public static class ChapterTestEndpoints
 
 // ── Request shapes ────────────────────────────────────────────────────────
 
-record CompleteAttemptRequest(Guid AttemptId, int SolvedCount);
+record CompleteAttemptRequest(string AttemptId, int SolvedCount);

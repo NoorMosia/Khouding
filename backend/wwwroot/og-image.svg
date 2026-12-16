@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#007AFF;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#0051D5;stop-opacity:0.1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#F5F5F5"/>
+  
+  <!-- Gradient overlay -->
+  <rect width="1200" height="630" fill="url(#grad)"/>
+  
+  <!-- Main title: khouding -->
+  <text x="600" y="280" font-family="Arial, Helvetica, sans-serif" font-size="140" font-weight="900" fill="#000000" text-anchor="middle" letter-spacing="-2">
+    khouding
+  </text>
+  
+  <!-- Tagline -->
+  <text x="600" y="380" font-family="Arial, Helvetica, sans-serif" font-size="45" font-weight="400" fill="#333333" text-anchor="middle">
+    Learn Programming with Interactive Courses
+  </text>
+  
+  <!-- Accent line -->
+  <line x1="300" y1="450" x2="900" y2="450" stroke="#007AFF" stroke-width="10" stroke-linecap="round"/>
+  
+  <!-- Decorative dots -->
+  <circle cx="150" cy="550" r="8" fill="#007AFF" opacity="0.6"/>
+  <circle cx="1050" cy="150" r="8" fill="#007AFF" opacity="0.4"/>
+</svg>

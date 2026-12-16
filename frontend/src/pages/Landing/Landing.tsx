@@ -103,7 +103,7 @@ const FEATURES = [
   },
   {
     title: 'The map fills in',
-    desc:  'Your progress is visualised as a world map — only real work lights it up.',
+    desc:  'Your progress is visualised as a world map.',
   },
 ]
 

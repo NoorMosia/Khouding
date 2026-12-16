@@ -1,0 +1,44 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Build outputs
+backend/bin/
+backend/obj/
+frontend/dist/
+frontend/node_modules/
+
+# IDE
+.vs/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project-specific
+authoring/
+build docs/
+conventions/
+design/
+map-build/
+brand-build/
+substack/
+tasks/
+execution/
+
+# Misc
+.env
+.env.example
+*.md
+quotes.md
+VISION.md
+UXChanges.md
+
+# Logs
+*.log
+*-out.txt

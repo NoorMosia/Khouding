@@ -105,10 +105,11 @@ export default function CourseMap({ chapters, courseId, onPassedTestsChange }: C
     chapters
       .filter(ch => passedTests.has(parseInt(ch.number)))
       .map(ch => ch.province)
+      .filter((p): p is string => p !== undefined)
   )
 
   async function handleDownloadMilestone() {
-    if (!certRef.current || !selectedChapter || !user) return
+    if (!certRef.current || !selectedChapter || !user || !selectedChapter.city) return
     setDownloading(true)
     try {
       await downloadElementAsImage(
@@ -193,7 +194,7 @@ export default function CourseMap({ chapters, courseId, onPassedTestsChange }: C
               </div>
             </div>
 
-            {selectedState === 'done' ? (
+            {selectedState === 'done' && selectedChapter.city && selectedChapter.province ? (
               <div className={s.panelReveal}>
                 <div className={s.panelCity}>{selectedChapter.city}</div>
                 <div className={s.panelProvince}>{selectedChapter.province}</div>
@@ -255,7 +256,7 @@ export default function CourseMap({ chapters, courseId, onPassedTestsChange }: C
       </div>
 
       {/* Hidden cert — rendered off-screen for html2canvas capture */}
-      {selectedChapter && createPortal(
+      {selectedChapter && selectedChapter.city && selectedChapter.province && createPortal(
         <div style={{ position: 'fixed', top: '-9999px', left: '-9999px', zIndex: -1 }}>
           <div ref={certRef}>
             <CertMilestone

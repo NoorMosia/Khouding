@@ -117,22 +117,6 @@ export default function Nav() {
             </>
           ) : (
             <>
-              <div className={s.toggle} role="group" aria-label="Theme">
-                <button
-                  className={`${s.toggleBtn} ${theme === 'dark' ? s.active : ''}`}
-                  onClick={() => theme === 'light' && toggle()}
-                  aria-pressed={theme === 'dark'}
-                >
-                  Dark
-                </button>
-                <button
-                  className={`${s.toggleBtn} ${theme === 'light' ? s.active : ''}`}
-                  onClick={() => theme === 'dark' && toggle()}
-                  aria-pressed={theme === 'light'}
-                >
-                  Light
-                </button>
-              </div>
               <Link to="/auth/login" className={s.loginBtn}>Log in</Link>
               <Link to="/auth/register" className={s.signupBtn}>Sign up</Link>
             </>

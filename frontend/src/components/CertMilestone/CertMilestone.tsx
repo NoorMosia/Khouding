@@ -4,7 +4,6 @@
  *
  * Props:
  *   city          — the city unlocked by the chapter ("Graz")
- *   regionTitle   — the region name ("The Toolkit")
  *   chapterTitle  — chapter title ("Operators & Arithmetic")
  *   studentName   — display name ("Ayanda Gabuza")
  *   litProvinces  — Set of province names that are currently done
@@ -13,19 +12,6 @@
 
 import mapData from '../../data/austriaMap.json'
 import s from './CertMilestone.module.css'
-
-// Province name → chapter number, to look up which are lit
-const PROVINCE_TO_CHAPTER: Record<string, number> = {
-  'Oberösterreich':   1,
-  'Niederösterreich': 2,
-  'Steiermark':       3,
-  'Tirol':            4,
-  'Kärnten':          5,
-  'Salzburg':         6,
-  'Burgenland':       7,
-  'Vorarlberg':       8,
-  'Wien':             9,
-}
 
 interface CertMilestoneProps {
   city:         string
@@ -38,7 +24,6 @@ interface CertMilestoneProps {
 
 export default function CertMilestone({
   city,
-  regionTitle,
   chapterTitle,
   studentName,
   litProvinces,

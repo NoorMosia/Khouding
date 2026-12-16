@@ -61,6 +61,19 @@ public class ContentIngester
         return section?.Problems.FirstOrDefault(p => p.Id == $"{courseId}/{sectionId}/{problemId}");
     }
 
+    public ProblemManifest? GetChapterTestProblem(string courseId, string testId, string problemId)
+    {
+        var test = GetChapterTest(courseId, testId);
+        if (test == null) return null;
+        
+        // Check if problemId is a full ID or just the slug
+        var targetId = problemId.Contains('/') 
+            ? problemId 
+            : $"{courseId}/{testId}/{problemId}";
+            
+        return test.Pool.FirstOrDefault(p => p.Id == targetId);
+    }
+
     public ChapterTestManifest? GetChapterTest(string courseId, string testId)
     {
         if (!_courses.TryGetValue(courseId, out var course)) return null;

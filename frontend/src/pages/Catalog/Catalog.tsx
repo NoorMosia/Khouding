@@ -7,7 +7,7 @@ import s from './Catalog.module.css'
 
 const COURSE_META: Record<string, {
   lang: string; domain: string; level: string; gradient: string;
-  description: string
+  description: string; status?: 'published' | 'coming-soon'
 }> = {
   'csharp-basics': {
     lang: 'C#', domain: 'Systems', level: 'Beginner',
@@ -23,11 +23,49 @@ const COURSE_META: Record<string, {
     lang: 'Java', domain: 'Systems', level: 'Beginner',
     gradient: 'linear-gradient(135deg, #1a0f00 0%, #c97b2a 100%)',
     description: 'The same spine as C# Basics, in Java.',
+    status: 'coming-soon',
   },
   'python-basics': {
     lang: 'Python', domain: 'Scripting', level: 'Beginner',
     gradient: 'linear-gradient(135deg, #001a0f 0%, #2a9e63 100%)',
     description: 'Variables to functions in Python. Clean, readable, drilled until it sticks.',
+    status: 'coming-soon',
+  },
+  'cpp-basics': {
+    lang: 'C++', domain: 'Systems', level: 'Beginner',
+    gradient: 'linear-gradient(135deg, #0a1a3e 0%, #2a6dd9 100%)',
+    description: 'Introduction to C++. Memory management, pointers, and systems programming fundamentals.',
+    status: 'coming-soon',
+  },
+  'java-classes': {
+    lang: 'Java', domain: 'Systems', level: 'Intermediate',
+    gradient: 'linear-gradient(135deg, #2a1a0a 0%, #d9a02a 100%)',
+    description: 'Object-oriented programming in Java. Classes, inheritance, interfaces, and design patterns.',
+    status: 'coming-soon',
+  },
+  'python-classes': {
+    lang: 'Python', domain: 'Scripting', level: 'Intermediate',
+    gradient: 'linear-gradient(135deg, #0a2a1a 0%, #2ad96c 100%)',
+    description: 'Object-oriented programming in Python. Classes, inheritance, and Pythonic design patterns.',
+    status: 'coming-soon',
+  },
+  'cpp-classes': {
+    lang: 'C++', domain: 'Systems', level: 'Intermediate',
+    gradient: 'linear-gradient(135deg, #1a0a2a 0%, #6c2ad9 100%)',
+    description: 'Classes and OOP in C++. Advanced memory management and design patterns for systems programming.',
+    status: 'coming-soon',
+  },
+  'java-dsa-1': {
+    lang: 'Java', domain: 'Systems', level: 'Intermediate',
+    gradient: 'linear-gradient(135deg, #1a0f00 0%, #c97b2a 100%)',
+    description: 'Data structures and algorithms in Java. Part I: arrays, linked lists, stacks, and queues.',
+    status: 'coming-soon',
+  },
+  'java-dsa-2': {
+    lang: 'Java', domain: 'Systems', level: 'Advanced',
+    gradient: 'linear-gradient(135deg, #0a0f1a 0%, #2a7bc9 100%)',
+    description: 'Data structures and algorithms in Java. Part II: trees, graphs, and advanced algorithms.',
+    status: 'coming-soon',
   },
 }
 
@@ -57,12 +95,30 @@ export default function Catalog() {
 
   const filters: Filter[] = ['All', 'Systems', 'Scripting', 'Web', 'Beginner', 'Intermediate']
 
-  const activeCourses = courses?.filter(c => {
+  // Get all available courses from API
+  const apiCourses = courses?.filter(c => c.status === 'published') ?? []
+  
+  // Add coming-soon courses from metadata
+  const allAvailableCourses = [
+    ...apiCourses,
+    ...Object.entries(COURSE_META)
+      .filter(([id, meta]) => meta.status === 'coming-soon' && !apiCourses.some(c => c.id === id))
+      .map(([id, meta]) => ({
+        id,
+        title: meta.lang + ' ' + (id.includes('classes') ? 'Objects & Classes' : id.includes('dsa') ? 'Data Structures & Algorithms' + (id.includes('dsa-2') ? ' II' : ' I') : 'Basics'),
+        status: 'planned' as const,
+        country: 'austria',
+        chapterCount: 0,
+        sectionCount: 0,
+      }))
+  ]
+
+  const activeCourses = allAvailableCourses.filter(c => {
     const meta = COURSE_META[c.id]
     if (!meta) return true
     if (filter === 'All') return true
     return meta.domain === filter || meta.level === filter
-  }) ?? []
+  })
 
   const myCourses   = activeCourses.filter(c => c.status === 'published' && user && (progressMap[c.id] ?? 0) > 0)
   const allCourses  = activeCourses
