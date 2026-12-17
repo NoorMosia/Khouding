@@ -5,9 +5,6 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
 }
 
 /* ── Section header ──────────────────────────────────────────────────────── */
@@ -17,6 +14,10 @@
   top: 0;
   background: var(--bg);
   z-index: 10;
+  transition: transform var(--t-fast) var(--ease);
+}
+.shead.sheadHidden {
+  transform: translateY(-100%);
 }
 
 .title {
@@ -103,6 +104,11 @@
 .body {
   padding: 28px 36px 48px;
   flex: 1;
+}
+/* Phones: keep the section header and body off the screen edges */
+@media (max-width: 768px) {
+  .shead { padding-left: 10px; padding-right: 10px; }
+  .body  { padding-left: 10px; padding-right: 10px; }
 }
 
 /* ── Stage pane fade ─────────────────────────────────────────────────────── */
@@ -287,12 +293,6 @@
   color: var(--danger);
 }
 
-.quizPillMeta {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--text-faint);
-  margin-left: 4px;
-}
 
 .qType {
   font-family: var(--font-mono);

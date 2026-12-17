@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import MobileProblemBlock from '../../components/MobileProblemBlock/MobileProblemBlock'
 import type { SectionProblem } from '../../types/section'
 import s from './SectionView.module.css'
 
@@ -17,9 +19,18 @@ export default function ProblemsStage({
 }: ProblemsStageProps) {
   const solvedCount = problems.filter(p => p.status === 'solved').length
   const isLit = solvedCount >= lightsAt
+  const [blocked, setBlocked] = useState(false)
+
+  function openProblem(e: React.MouseEvent) {
+    if (window.innerWidth <= 768) {
+      e.preventDefault()
+      setBlocked(true)
+    }
+  }
 
   return (
     <div className={s.problems}>
+      {blocked && <MobileProblemBlock onClose={() => setBlocked(false)} />}
       {/* Header: lights-at indicator */}
       <div className={s.problemsHead}>
         <span className={s.lightsLabel}>
@@ -37,7 +48,7 @@ export default function ProblemsStage({
       {problems.map((p, i) => {
         const url = `/courses/${courseId}/sections/${sectionId}/problems/${p.id}`
         return (
-          <Link key={p.id} to={url} className={s.problemRow}>
+          <Link key={p.id} to={url} className={s.problemRow} onClick={openProblem}>
             <span className={`${s.pState} ${p.status !== 'unsolved' ? s[p.status] : ''}`}>
               {p.status === 'solved'
                 ? '✓'

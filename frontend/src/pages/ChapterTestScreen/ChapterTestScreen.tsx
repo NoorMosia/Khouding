@@ -219,7 +219,7 @@ export default function ChapterTestScreen() {
                 {isExam ? '✓ Course complete' : '✓ Chapter unlocked'}
               </div>
               <div className={s.resultScore}>
-                {result.solvedCount} of {testData.draw} solved · need {result.lightAt} to pass
+                {result.solvedCount} of {testData.draw} solved
               </div>
               {isExam ? (
                 <div className={s.resultActions}>
@@ -267,7 +267,7 @@ export default function ChapterTestScreen() {
           <div className={`${s.resultCard} ${s.failed}`}>
             <div className={s.resultTitle}>✗ Not quite</div>
             <div className={s.resultScore}>
-              {result.solvedCount} of {testData.draw} solved · need {result.lightAt} to pass
+              {result.solvedCount} of {testData.draw} solved
             </div>
             <div className={s.resultActions}>
               <button className="btn btn--primary" onClick={handleRedraw}>
@@ -354,7 +354,6 @@ export default function ChapterTestScreen() {
             )}
 
             <div className={s.railMeta}>
-              <span>Need {testData.lightAt} of {testData.draw} to pass</span>
               <span className={s.solvedCount}>{solvedCount} solved</span>
             </div>
           </div>

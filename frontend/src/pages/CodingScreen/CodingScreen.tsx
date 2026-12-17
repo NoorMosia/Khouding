@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import type * as MonacoType from 'monaco-editor'
 import CheatPanel from '../../components/CheatPanel/CheatPanel'
+import MobileProblemBlock from '../../components/MobileProblemBlock/MobileProblemBlock'
 import OutputPane from '../../components/OutputPane/OutputPane'
 import ProgressToast from '../../components/ProgressToast/ProgressToast'
 import StdinFields, { stdinToValues, valuesToStdin } from '../../components/StdinFields/StdinFields'
@@ -203,6 +204,17 @@ export default function CodingScreen() {
   const totalProblems = problems.length
   const solvedCount   = chipStates.filter(s => s === 'solved').length
   const hasInput      = currentProblemFull?.cases.some(c => c.stdin !== '') ?? false
+
+  // ── Mobile guard: the editor needs a bigger screen ──────────────────────
+  if (typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches) {
+    return (
+      <div className={s.screen}>
+        <MobileProblemBlock
+          onClose={() => navigate(`/courses/${courseId}/sections/${sectionId}`)}
+        />
+      </div>
+    )
+  }
 
   // ── Loading / error states ───────────────────────────────────────────────
   if (loading) {

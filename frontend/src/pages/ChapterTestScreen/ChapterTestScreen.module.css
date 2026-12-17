@@ -3,7 +3,7 @@
 .screen {
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - 54px);
+  height: calc(100dvh - 68px);
   overflow: hidden;
   background: var(--bg);
 }

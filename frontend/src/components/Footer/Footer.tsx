@@ -16,22 +16,10 @@ export default function Footer() {
 
         <div className={s.columns}>
           <div className={s.column}>
-            <h3 className={s.columnTitle}>Courses</h3>
+            <h3 className={s.columnTitle}>Contacts</h3>
             <nav className={s.columnLinks}>
-              <Link to="/courses" className={s.link}>Language Basics</Link>
-              <Link to="/courses" className={s.link}>Data Structures</Link>
-              <Link to="/courses" className={s.link}>Advanced Algorithms</Link>
-              <Link to="/courses" className={s.link}>Programming Concepts</Link>
-            </nav>
-          </div>
-
-          <div className={s.column}>
-            <h3 className={s.columnTitle}>Resources</h3>
-            <nav className={s.columnLinks}>
-              <a href="#" className={s.link}>Blog</a>
-              <a href="#" className={s.link}>Tutorials</a>
-              <a href="#" className={s.link}>Documentation</a>
-              <a href="#" className={s.link}>FAQ</a>
+              <a href="mailto:khouding@tszuk.co.za" className={s.link}>khouding@tszuk.co.za</a>
+              <a href="tel:+27810870400" className={s.link}>081 087 0400</a>
             </nav>
           </div>
 
@@ -40,7 +28,6 @@ export default function Footer() {
             <nav className={s.columnLinks}>
               <a href="#" className={s.link}>About Us</a>
               <a href="#" className={s.link}>Careers</a>
-              <a href="#" className={s.link}>Contact</a>
               <a href="#" className={s.link}>Privacy Policy</a>
             </nav>
           </div>

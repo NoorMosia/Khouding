@@ -1,13 +1,35 @@
+/* Reserves the navbar's slot in the page scroll flow. The bar itself turns
+   fixed once the user has scrolled past it, so the layout never shifts. */
+.anchor {
+  height: 68px;
+  flex-shrink: 0;
+}
+
 .nav {
   height: 68px;
   display: flex;
   align-items: center;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
-  position: sticky;
+  transition:
+    transform    var(--t-fast) var(--ease),
+    box-shadow   var(--t-fast) var(--ease),
+    background   var(--t-slow) var(--ease),
+    border-color var(--t-slow) var(--ease);
+}
+
+/* Scrolled past the bar: pin it fixed, hidden until an upward scroll. */
+.nav.float {
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
-  transition: background var(--t-slow) var(--ease), border-color var(--t-slow) var(--ease);
+  transform: translateY(-100%);
+}
+.nav.float.show {
+  transform: translateY(0);
+  box-shadow: var(--shadow);
 }
 
 .inner {
@@ -32,6 +54,8 @@
   user-select: none;
   flex-shrink: 0;
 }
+/* Course zone: the logo lives in the sidebar instead */
+.logoInDrawer { display: none; }
 
 .cursor {
   display: inline-block;
@@ -81,6 +105,7 @@
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
+  margin-left: auto;
 }
 
 /* ── Theme toggle pill ───────────────────────────────────────────────────── */
@@ -236,4 +261,31 @@
 @media (max-width: 768px) {
   .inner { padding: 0 20px; gap: 16px; }
   .links { display: none; }
+}
+
+/* Mobile hamburger: opens the course contents drawer on small screens */
+.burger {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.burger:hover { color: var(--text); border-color: var(--accent); }
+.burger.open { color: var(--accent); border-color: var(--accent); }
+.burgerBars {
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor;
+}
+@media (max-width: 768px) {
+  .burger { display: grid; }
 }

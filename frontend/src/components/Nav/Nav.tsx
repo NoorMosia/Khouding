@@ -4,7 +4,10 @@ import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
 import s from './Nav.module.css'
 
-export default function Nav() {
+export default function Nav({ drawerOpen, onDrawerToggle }: {
+  drawerOpen?: boolean
+  onDrawerToggle?: () => void
+}) {
   const { theme, toggle } = useTheme()
   const { user, logout } = useAuth()
   const navigate = useNavigate()
@@ -29,6 +32,38 @@ export default function Nav() {
 
   useEffect(() => { setMenuOpen(false) }, [location.pathname])
 
+  // Scroll-aware navbar: scrolls away with page content, slides back in on
+  // any upward scroll. Page scrollers are marked data-nav-scroll="page".
+  const [floating, setFloating] = useState(false)
+  const [shown, setShown] = useState(false)
+
+  useEffect(() => {
+    const NAV_H = 68
+    let lastY = 0
+    function onScroll(e: Event) {
+      const t = e.target
+      if (!(t instanceof Element)) return
+      if (t.getAttribute('data-nav-scroll') !== 'page') return
+      const y = t.scrollTop
+      const dy = y - lastY
+      lastY = y
+      if (y <= NAV_H) {
+        setFloating(false)
+        setShown(false)
+        return
+      }
+      setFloating(true)
+      if (dy > 0) {
+        setShown(false)
+        setMenuOpen(false)
+      } else if (dy < 0) {
+        setShown(true)
+      }
+    }
+    window.addEventListener('scroll', onScroll, { capture: true, passive: true })
+    return () => window.removeEventListener('scroll', onScroll, { capture: true })
+  }, [])
+
   async function handleLogout() {
     await logout()
     navigate('/')
@@ -38,13 +73,36 @@ export default function Nav() {
     ? (user.displayName.trim()[0] ?? user.email[0] ?? '?').toUpperCase()
     : '?'
 
+  const navClass = [
+    s.nav,
+    floating ? s.float : '',
+    floating && shown ? s.show : '',
+  ].filter(Boolean).join(' ')
+
   return (
-    <nav className={s.nav} role="navigation" aria-label="Main navigation">
+    <div className={s.anchor}>
+    <nav className={navClass} role="navigation" aria-label="Main navigation">
       <div className={s.inner}>
         {/* Logo */}
-        <Link to="/" className={s.logo} aria-label="khouding home">
+        <Link
+          to="/"
+          className={`${s.logo} ${onDrawerToggle ? s.logoInDrawer : ''}`}
+          aria-label="khouding home"
+        >
           khoud<span className={s.cursor} aria-hidden="true" />ng
         </Link>
+
+        {/* Mobile course menu */}
+        {onDrawerToggle && (
+          <button
+            className={`${s.burger} ${drawerOpen ? s.open : ''}`}
+            onClick={onDrawerToggle}
+            aria-label="Course contents"
+            aria-expanded={drawerOpen ?? false}
+          >
+            <span className={s.burgerBars} aria-hidden="true" />
+          </button>
+        )}
 
         {/* Centre nav links */}
         <div className={s.links}>
@@ -124,5 +182,6 @@ export default function Nav() {
         </div>
       </div>
     </nav>
+    </div>
   )
 }

@@ -77,6 +77,24 @@ function SectionContent({
 }) {
   const { user } = useAuth()
 
+  const [sheadHidden, setSheadHidden] = useState(false)
+
+  // Header bar hides on downward scroll, returns on upward scroll.
+  useEffect(() => {
+    let lastY = 0
+    function onScroll(e: Event) {
+      const t = e.target
+      if (!(t instanceof Element)) return
+      if (t.getAttribute('data-nav-scroll') !== 'page') return
+      const y = t.scrollTop
+      const dy = y - lastY
+      lastY = y
+      setSheadHidden(dy > 0 && y > 140)
+    }
+    window.addEventListener('scroll', onScroll, { capture: true, passive: true })
+    return () => window.removeEventListener('scroll', onScroll, { capture: true })
+  }, [])
+
   const initialStage: Stage = initialQuizPassed ? 'problems' : initialReadingDone ? 'quiz' : 'reading'
 
   const [stage, setStage]             = useState<Stage>(initialStage)
@@ -117,7 +135,7 @@ function SectionContent({
 
   return (
     <div className={`${s.page} page-enter`}>
-      <div className={s.shead}>
+      <div className={`${s.shead} ${sheadHidden ? s.sheadHidden : ''}`}>
         <p className="eyebrow">
           <Link to={`/courses/${courseId}`} style={{ color: 'var(--text-faint)', textDecoration: 'none', fontSize: 12 }}>
             ← map
@@ -144,14 +162,9 @@ function SectionContent({
                   {state === 'done' ? '✓' : i + 1}
                 </span>
                 {id.charAt(0).toUpperCase() + id.slice(1)}
-                {id === 'quiz' && (
+                {id === 'quiz' && quizDone && (
                   <span className={s.stageMeta}>
-                    {quizDone ? (quizPassed ? 'passed' : 'failed') : `need ${section.quiz.pass}`}
-                  </span>
-                )}
-                {id === 'problems' && (
-                  <span className={s.stageMeta}>
-                    {section.problems.filter(p => p.status === 'solved').length}/{section.problems.length}
+                    {quizPassed ? 'passed' : 'failed'}
                   </span>
                 )}
               </button>

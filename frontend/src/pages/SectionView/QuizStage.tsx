@@ -63,7 +63,7 @@ export default function QuizStage({ config, onFinish }: QuizStageProps) {
           <div className={s.quizResultSub}>
             {passed
               ? 'Comprehension gate cleared. On to the problems.'
-              : `Need ${pass} to pass. Have another go — the questions may come in a different order.`}
+              : 'Have another go; the questions may come in a different order.'}
           </div>
         </div>
         <div className={s.quizFoot} style={{ marginTop: 18 }}>
@@ -94,7 +94,6 @@ export default function QuizStage({ config, onFinish }: QuizStageProps) {
             </button>
           )
         })}
-        <span className={s.quizPillMeta}>need {pass} to pass</span>
       </div>
 
       {/* Question type label */}

@@ -22,10 +22,8 @@
   width: 100%;
 }
 
-@media (max-width: 680px) {
-  .split { grid-template-columns: 1fr; }
-  .brandSide { display: none; }
-}
+/* Brand pane only shows when it can sit beside the form; rules live at the
+   file end so the base declarations cannot override them */
 
 /* ── Form side (LEFT) ────────────────────────────────────────────────────── */
 .formSide {
@@ -270,4 +268,12 @@
   background: color-mix(in srgb, var(--danger, #e05252) 10%, transparent);
   border-radius: 6px;
   border: 1px solid color-mix(in srgb, var(--danger, #e05252) 30%, transparent);
+}
+
+/* Mobile rules: declared after the base rules so they win the cascade */
+@media (max-width: 768px) {
+  .page     { padding-left: 8px; padding-right: 8px; }
+  .formSide { padding-left: 20px; padding-right: 20px; }
+  .split { grid-template-columns: 1fr; }
+  .brandSide { display: none; }
 }

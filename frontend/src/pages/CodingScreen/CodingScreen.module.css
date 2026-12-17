@@ -6,7 +6,7 @@
 .screen {
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - 54px); /* full height minus global nav */
+  height: calc(100dvh - 68px); /* full height minus global nav */
   overflow: hidden;
   background: var(--bg);
 }

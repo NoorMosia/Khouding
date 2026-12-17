@@ -289,3 +289,10 @@
 }
 
 .infoPopover p { margin: 0; }
+
+@media (max-width: 768px) {
+  .wrap   { padding: 16px 16px 24px; }
+  .mapRow { flex-direction: column; gap: 12px; }
+  .panel  { width: 100%; }
+  .svg    { max-height: none; }
+}

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import ContentsNav from '../ContentsNav/ContentsNav'
 import { useCourseContext } from '../AppLayout/AppLayout'
 import a from '../AppLayout/AppLayout.module.css'
@@ -17,6 +18,13 @@ export default function Sidebar({ collapsed, onToggle }: SidebarProps) {
       aria-expanded={!collapsed}
       onClick={collapsed ? onToggle : undefined}
     >
+      {/* Mobile drawer header: the logo lives here on small screens */}
+      <div className={a.sidebarHead}>
+        <Link to="/" className={a.sidebarLogo} aria-label="khouding home">
+          khoud<span className={a.sidebarCursor} aria-hidden="true" />ng
+        </Link>
+      </div>
+
       <div className={a.sidebarInner}>
         {loading && (
           <div style={{ padding: '20px 16px', fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-faint)' }}>

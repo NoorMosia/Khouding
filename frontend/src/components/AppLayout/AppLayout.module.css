@@ -6,9 +6,10 @@
 .appLayout {
   display: flex;
   flex: 1;
+  min-height: 0;
   overflow: hidden;
-  /* fills the space below Nav */
-  height: calc(100dvh - 68px);
+  /* fills the whole viewport; Nav lives inside the scrolling main column */
+  height: 100dvh;
 }
 
 /* ── Sidebar ─────────────────────────────────────────────────────────────── */
@@ -157,7 +158,7 @@
     top: 0;
     left: 0;
     height: 100%;
-    z-index: 50;
+    z-index: 70;
     box-shadow: var(--shadow);
     /* on mobile, collapsed = fully hidden */
     width: var(--sidebar-open);
@@ -165,6 +166,16 @@
     transition:
       transform     var(--t-med) var(--ease),
       box-shadow    var(--t-med) var(--ease);
+  }
+  .sidebarHead {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 68px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    flex-shrink: 0;
   }
 
   .sidebar.collapsed {
@@ -184,4 +195,65 @@
 
 @media (min-width: 769px) {
   .mobileToggle { display: none !important; }
+}
+
+/* Drawer header: holds the logo for a quick exit to the landing page */
+.sidebarHead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 68px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+/* Desktop collapsed rail is too narrow for the wordmark */
+.sidebar.collapsed .sidebarHead {
+  display: none;
+}
+.sidebarLogo {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+}
+.sidebarCursor {
+  display: inline-block;
+  width: 2px;
+  height: 16px;
+  background: var(--accent);
+  margin: 0 1px;
+  position: relative;
+  top: 2px;
+  transition: background var(--t-slow) var(--ease);
+}
+.sidebarCursor::before,
+.sidebarCursor::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  width: 8px;
+  height: 2px;
+  background: var(--accent);
+  transition: background var(--t-slow) var(--ease);
+}
+.sidebarCursor::before { top: 0; }
+.sidebarCursor::after  { bottom: 0; }
+
+/* Mobile drawer header end */.backdrop {
+  display: none;
+}
+@media (max-width: 768px) {
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    z-index: 60;
+  }
 }

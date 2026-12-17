@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
-import { Outlet, useParams } from 'react-router-dom'
+import { Outlet, useLocation, useParams } from 'react-router-dom'
+import Nav from '../Nav/Nav'
 import Sidebar from '../Sidebar/Sidebar'
 import { useFetch, courseUrl, progress as progressApi } from '../../api/client'
 import type { CourseProgress } from '../../api/client'
@@ -40,6 +41,7 @@ const STORAGE_KEY = 'khouding-sidebar'
 export default function AppLayout() {
   const { courseId } = useParams<{ courseId: string }>()
   const { user } = useAuth()
+  const location = useLocation()
 
   // Fetch the course manifest
   const { data: raw, loading, error } = useFetch<ApiCourse>(courseUrl(courseId))
@@ -75,14 +77,28 @@ export default function AppLayout() {
   }, [collapsed])
   const toggle = () => setCollapsed(c => !c)
 
+  // On phones the sidebar is an overlay drawer: close it whenever the user
+  // navigates to another section or course, so content is never hidden.
+  useEffect(() => {
+    if (window.innerWidth <= 768) setCollapsed(true)
+  }, [location.pathname, courseId])
+
   return (
     <CourseContext.Provider value={{ course, loading, error }}>
       <SidebarContext.Provider value={{ collapsed, toggle }}>
         <div className={s.appLayout}>
           <Sidebar collapsed={collapsed} onToggle={toggle} />
-          <main className={s.main}>
+          <main className={s.main} data-nav-scroll="page">
+            <Nav drawerOpen={!collapsed} onDrawerToggle={toggle} />
             <Outlet />
           </main>
+          {!collapsed && (
+            <div
+              className={s.backdrop}
+              onClick={() => setCollapsed(true)}
+              aria-hidden="true"
+            />
+          )}
         </div>
       </SidebarContext.Provider>
     </CourseContext.Provider>
